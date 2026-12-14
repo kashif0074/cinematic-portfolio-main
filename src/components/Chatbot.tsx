@@ -11,16 +11,16 @@ const STARTER_PROMPTS = [
   'Contact Kashif',
 ];
 
+const createWelcomeMessage = (): ChatMessage => ({
+  id: 'welcome',
+  sender: 'assistant',
+  text: `Hello! I am **Kashif AI Assistant**.\n\nI can answer questions regarding Kashif's engineering background, production projects, and technical skills. How can I help you today?`,
+  timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+});
+
 export const Chatbot: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: 'welcome',
-      sender: 'assistant',
-      text: `Hello! I am **Kashif AI Assistant**.\n\nI can answer questions regarding Kashif's engineering background, production projects, and technical skills. How can I help you today?`,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>(createWelcomeMessage ? () => [createWelcomeMessage()] : []);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [expandedSources, setExpandedSources] = useState<Record<string, boolean>>({});
@@ -56,7 +56,7 @@ export const Chatbot: React.FC = () => {
     if (isOpen) {
       scrollToBottom();
     }
-  }, [messages.length, isTyping]);
+  }, [isOpen, messages.length, isTyping]);
 
   const handleSendMessage = async (textToSend?: string) => {
     const query = textToSend || inputValue;

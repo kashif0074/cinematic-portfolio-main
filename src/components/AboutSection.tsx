@@ -1,7 +1,6 @@
-import React, { useRef, useState } from 'react';
-import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
-import aboutImg from '../assets/IMG_9554.png';
 import { animationConfig } from '../config/animationConfig';
 
 const containerVariants: Variants = {
@@ -29,84 +28,45 @@ const fadeUpVariants: Variants = {
 };
 
 export const AboutSection: React.FC = () => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [isCardHovered, setIsCardHovered] = useState(false);
-
-  // 1. Motion Values for 3D card physics
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const spotlightX = useMotionValue(200);
-  const spotlightY = useMotionValue(200);
-
-  // 2. Springs for 3D Physics
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), { damping: 25, stiffness: 180 });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), { damping: 25, stiffness: 180 });
-
-  // 3. Top-Level Unconditional Transform for Spotlight Background
-  const spotlightBg = useTransform(
-    [spotlightX, spotlightY],
-    ([x, y]) => `radial-gradient(circle 260px at ${x}px ${y}px, rgba(255,255,255,0.7), var(--accent-light), transparent 80%)`
-  );
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(x);
-    mouseY.set(y);
-    spotlightX.set(e.clientX - rect.left);
-    spotlightY.set(e.clientY - rect.top);
-  };
-
-  const handleMouseEnter = () => setIsCardHovered(true);
-
-  const handleMouseLeave = () => {
-    setIsCardHovered(false);
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
   return (
-    <section 
-      id="about" 
-      className="relative w-full min-h-screen font-sans py-24 lg:py-32 px-6 sm:px-12 lg:px-20 overflow-hidden flex items-center"
+    <section
+      id="about"
+      className="relative w-full font-sans py-24 lg:py-28 px-6 sm:px-12 lg:px-20 overflow-hidden flex items-center"
       style={{
         backgroundColor: 'var(--secondary-background)',
         color: 'var(--primary-text)',
         borderTop: '1px solid var(--border-subtle)',
       }}
     >
-      {/* ================= BACKGROUND GLOWS WITH PARALLAX/PULSE ================= */}
-      <div 
+      {/* Background Glows */}
+      <div
         className="absolute top-1/4 left-1/6 w-[32rem] h-[32rem] rounded-full blur-[140px] pointer-events-none opacity-40 animate-ambient-pulse"
         style={{ backgroundColor: 'var(--border-subtle)' }}
       />
-      <div 
+      <div
         className="absolute bottom-1/6 right-1/4 w-[28rem] h-[28rem] rounded-full blur-[150px] pointer-events-none opacity-30 animate-ambient-pulse"
         style={{ backgroundColor: 'var(--border-color)', animationDelay: '3s' }}
       />
 
-      <div className="max-w-7xl mx-auto w-full relative z-10">
-        
+      <div className="max-w-5xl mx-auto w-full relative z-10">
         {/* Eyebrow Header */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -25 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.8, ease: animationConfig.easings.luxury }}
           className="flex items-center space-x-4 mb-10"
         >
-          <span 
+          <span
             className="text-[11px] font-bold tracking-[0.35em] uppercase"
-            style={{ 
+            style={{
               fontFamily: "'Montserrat', sans-serif",
               color: 'var(--accent-text)',
             }}
           >
             01 / ABOUT ME
           </span>
-          <div 
+          <div
             className="w-20 h-[2px]"
             style={{
               background: 'linear-gradient(to right, var(--accent-color), transparent)',
@@ -114,255 +74,175 @@ export const AboutSection: React.FC = () => {
           />
         </motion.div>
 
-        {/* Main Grid: Content + Portrait */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* ================= LEFT CONTENT (7 COLS) ================= */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="lg:col-span-7 flex flex-col justify-center"
-          >
-            {/* Headline */}
-            <motion.div variants={fadeUpVariants} className="relative mb-6 select-none">
-              <h2
-                className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.4rem] tracking-tight uppercase leading-[0.88]"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          className="flex flex-col justify-center"
+        >
+          {/* Headline */}
+          <motion.div variants={fadeUpVariants} className="relative mb-6 select-none">
+            <h2
+              className="text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[5.4rem] tracking-tight uppercase leading-[0.88]"
+              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            >
+              <span
+                className="block text-transparent bg-clip-text"
+                style={{
+                  backgroundImage: 'linear-gradient(to bottom, var(--primary-text), var(--secondary-text))',
+                }}
               >
-                <span 
-                  className="block text-transparent bg-clip-text"
-                  style={{
-                    backgroundImage: 'linear-gradient(to bottom, var(--primary-text), var(--secondary-text))',
-                  }}
-                >
-                  I DON'T JUST WRITE CODE.
-                </span>
-                <span 
-                  className="block text-transparent bg-clip-text"
-                  style={{
-                    backgroundImage: 'linear-gradient(to bottom, var(--accent-secondary), var(--primary-text))',
-                  }}
-                >
-                  I BUILD WHAT'S NEXT.
-                </span>
-              </h2>
-            </motion.div>
+                I DON&apos;T JUST WRITE CODE.
+              </span>
+              <span
+                className="block text-transparent bg-clip-text"
+                style={{
+                  backgroundImage: 'linear-gradient(to bottom, var(--accent-secondary), var(--primary-text))',
+                }}
+              >
+                I BUILD WHAT&apos;S NEXT.
+              </span>
+            </h2>
+          </motion.div>
 
-            {/* Comprehensive About Paragraphs */}
-            <motion.div
-              variants={fadeUpVariants}
-              className="space-y-4 text-xs sm:text-[14px] font-normal leading-[1.8] tracking-wide mb-6 max-w-2xl"
-              style={{ 
-                fontFamily: "'Montserrat', sans-serif",
-                color: 'var(--secondary-text)',
-              }}
-            >
-              <p>
-                I'm <span className="font-bold" style={{ color: 'var(--primary-text)' }}>Kashif Shahzad</span>, an AI Engineer and Full-Stack Developer building scalable web and mobile applications, SaaS platforms, and intelligent automation systems. While I deliver software solutions across multiple industries, I have deep specialized expertise in healthcare technology and Remote Patient Monitoring (RPM).
-              </p>
-              <p>
-                Across the full development lifecycle, I engineer production-grade systems using <span className="font-semibold" style={{ color: 'var(--primary-text)' }}>React, Next.js, TypeScript, Node.js, Python, Docker, and CI/CD pipelines</span>. My core focus lies in deploying agentic AI workflows, autonomous AI agents, LLM integrations, and voice-enabled avatars to automate complex processes and deliver high-impact digital products.
-              </p>
-            </motion.div>
+          {/* Simple, Direct About Paragraphs */}
+          <motion.div
+            variants={fadeUpVariants}
+            className="space-y-4 text-xs sm:text-[14.5px] font-normal leading-[1.85] tracking-wide mb-7 max-w-3xl"
+            style={{
+              fontFamily: "'Montserrat', sans-serif",
+              color: 'var(--secondary-text)',
+            }}
+          >
+            <p>
+              I&apos;m <span className="font-bold" style={{ color: 'var(--primary-text)' }}>Kashif Shahzad</span>, an AI &amp; Full-Stack Engineer focused on building practical web applications, healthcare platforms, and multi-agent AI systems.
+            </p>
+            <p>
+              I work across the full stack with <span className="font-semibold" style={{ color: 'var(--primary-text)' }}>Python (FastAPI, Flask, Streamlit), TypeScript, React, Next.js, Node.js, and ASP.NET Core</span>, paired with PostgreSQL, pgvector, Neo4j, Redis, SQLite, and MongoDB. From live healthcare portals and voice-enabled AI avatars to autonomous website builders, I enjoy turning complex ideas into fast, reliable products.
+            </p>
+          </motion.div>
 
-            {/* Strategic Mission Quote Callout */}
-            <motion.div
-              variants={fadeUpVariants}
-              whileHover={{ y: -3, boxShadow: '0 10px 25px -5px rgba(20,33,61,0.08)' }}
-              transition={{ duration: 0.3 }}
-              className="relative p-5 sm:p-6 mb-8 rounded-sm max-w-xl shadow-xs transition-transform duration-300"
+          {/* Mission Quote Callout */}
+          <motion.div
+            variants={fadeUpVariants}
+            whileHover={{ y: -3, boxShadow: '0 10px 25px -5px rgba(20,33,61,0.08)' }}
+            transition={{ duration: 0.3 }}
+            className="relative p-5 sm:p-6 mb-10 rounded-sm max-w-2xl shadow-xs transition-transform duration-300"
+            style={{
+              backgroundColor: 'var(--card-background)',
+              borderLeft: '4px solid var(--accent-color)',
+              borderTop: '1px solid var(--border-subtle)',
+              borderRight: '1px solid var(--border-subtle)',
+              borderBottom: '1px solid var(--border-subtle)',
+            }}
+          >
+            <p
+              className="text-xs sm:text-sm font-semibold italic leading-relaxed"
               style={{
-                backgroundColor: 'var(--card-background)',
-                borderLeft: '4px solid var(--accent-color)',
-                borderTop: '1px solid var(--border-subtle)',
-                borderRight: '1px solid var(--border-subtle)',
-                borderBottom: '1px solid var(--border-subtle)',
+                fontFamily: "'Montserrat', sans-serif",
+                color: 'var(--primary-text)',
               }}
             >
-              <p
-                className="text-xs sm:text-sm font-semibold italic leading-relaxed"
-                style={{ 
-                  fontFamily: "'Montserrat', sans-serif",
+              “Build clean systems, automate the hard parts, and ship software that actually solves the problem.”
+            </p>
+          </motion.div>
+
+          {/* Strategic Domain Focus Metrics */}
+          <motion.div
+            variants={fadeUpVariants}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 pb-2"
+            style={{ borderTop: '1px solid var(--border-subtle)' }}
+          >
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.25 }}
+              className="flex flex-col cursor-default"
+            >
+              <span
+                className="text-3xl sm:text-4xl font-light tracking-tight"
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
                   color: 'var(--primary-text)',
                 }}
               >
-                “My goal is to build smarter software, automate complex processes, and turn innovative ideas into practical technology solutions.”
-              </p>
+                AI &amp; AGENTS
+              </span>
+              <span
+                className="text-[10.5px] font-semibold tracking-[0.2em] uppercase mt-0.5"
+                style={{ color: 'var(--muted-text)' }}
+              >
+                LangGraph &amp; Groq
+              </span>
             </motion.div>
 
-            {/* Strategic Domain Focus Metrics */}
-            <motion.div 
-              variants={fadeUpVariants}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 pb-2"
-              style={{ borderTop: '1px solid var(--border-subtle)' }}
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.25 }}
+              className="flex flex-col cursor-default"
             >
-              {/* Stat 1 */}
-              <motion.div 
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.25 }}
-                className="flex flex-col cursor-default"
+              <span
+                className="text-3xl sm:text-4xl font-light tracking-tight"
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  color: 'var(--accent-text)',
+                }}
               >
-                <span 
-                  className="text-3xl sm:text-4xl font-light tracking-tight"
-                  style={{ 
-                    fontFamily: "'Bebas Neue', sans-serif",
-                    color: 'var(--primary-text)',
-                  }}
-                >
-                  AI &amp; RPM
-                </span>
-                <span 
-                  className="text-[10.5px] font-semibold tracking-[0.2em] uppercase mt-0.5"
-                  style={{ color: 'var(--muted-text)' }}
-                >
-                  Healthcare Tech
-                </span>
-              </motion.div>
+                FULL STACK
+              </span>
+              <span
+                className="text-[10.5px] font-semibold tracking-[0.2em] uppercase mt-0.5"
+                style={{ color: 'var(--muted-text)' }}
+              >
+                Python &amp; Next.js
+              </span>
+            </motion.div>
 
-              {/* Stat 2 */}
-              <motion.div 
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.25 }}
-                className="flex flex-col cursor-default"
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.25 }}
+              className="flex flex-col cursor-default"
+            >
+              <span
+                className="text-3xl sm:text-4xl font-light tracking-tight"
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  color: 'var(--primary-text)',
+                }}
               >
-                <span 
-                  className="text-3xl sm:text-4xl font-light tracking-tight"
-                  style={{ 
-                    fontFamily: "'Bebas Neue', sans-serif",
-                    color: 'var(--accent-text)',
-                  }}
-                >
-                  FULL STACK
-                </span>
-                <span 
-                  className="text-[10.5px] font-semibold tracking-[0.2em] uppercase mt-0.5"
-                  style={{ color: 'var(--muted-text)' }}
-                >
-                  React &amp; Node.js
-                </span>
-              </motion.div>
+                HEALTHCARE
+              </span>
+              <span
+                className="text-[10.5px] font-semibold tracking-[0.2em] uppercase mt-0.5"
+                style={{ color: 'var(--muted-text)' }}
+              >
+                RPM &amp; MIPS Tech
+              </span>
+            </motion.div>
 
-              {/* Stat 3 */}
-              <motion.div 
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.25 }}
-                className="flex flex-col cursor-default"
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.25 }}
+              className="flex flex-col cursor-default"
+            >
+              <span
+                className="text-3xl sm:text-4xl font-light tracking-tight"
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  color: 'var(--accent-text)',
+                }}
               >
-                <span 
-                  className="text-3xl sm:text-4xl font-light tracking-tight"
-                  style={{ 
-                    fontFamily: "'Bebas Neue', sans-serif",
-                    color: 'var(--primary-text)',
-                  }}
-                >
-                  AVATARS
-                </span>
-                <span 
-                  className="text-[10.5px] font-semibold tracking-[0.2em] uppercase mt-0.5"
-                  style={{ color: 'var(--muted-text)' }}
-                >
-                  Conversational AI
-                </span>
-              </motion.div>
-
-              {/* Stat 4 */}
-              <motion.div 
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.25 }}
-                className="flex flex-col cursor-default"
+                VOICE &amp; RAG
+              </span>
+              <span
+                className="text-[10.5px] font-semibold tracking-[0.2em] uppercase mt-0.5"
+                style={{ color: 'var(--muted-text)' }}
               >
-                <span 
-                  className="text-3xl sm:text-4xl font-light tracking-tight"
-                  style={{ 
-                    fontFamily: "'Bebas Neue', sans-serif",
-                    color: 'var(--accent-text)',
-                  }}
-                >
-                  AUTOMATION
-                </span>
-                <span 
-                  className="text-[10.5px] font-semibold tracking-[0.2em] uppercase mt-0.5"
-                  style={{ color: 'var(--muted-text)' }}
-                >
-                  Intelligent Pipelines
-                </span>
-              </motion.div>
+                Avatars &amp; pgvector
+              </span>
             </motion.div>
           </motion.div>
-
-          {/* ================= RIGHT PORTRAIT FRAME ================= */}
-          <div className="lg:col-span-5 flex items-center justify-center relative perspective-[1400px]">
-            
-            {/* Ambient Glow */}
-            <div 
-              className="absolute -inset-6 blur-2xl rounded-3xl pointer-events-none opacity-50"
-              style={{ backgroundColor: 'var(--border-subtle)' }}
-            />
-
-            {/* 3D Main Card Container */}
-            <motion.div
-              ref={cardRef}
-              data-cursor="view"
-              onMouseMove={handleMouseMove}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-              initial={{ opacity: 0, scale: 0.95, y: 30 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 1.1, ease: animationConfig.easings.luxury }}
-              className="relative p-3.5 rounded-sm shadow-md cursor-pointer group transition-all duration-500"
-              style={{
-                rotateX,
-                rotateY,
-                transformStyle: 'preserve-3d',
-                backgroundColor: 'var(--card-background)',
-                border: '1px solid var(--border-subtle)',
-              }}
-            >
-              {/* Portrait Image Canvas */}
-              <div 
-                className="relative overflow-hidden w-full max-w-[390px] aspect-[4/5] rounded-sm"
-                style={{ backgroundColor: 'var(--card-subtle-background)' }}
-              >
-                {/* Main Portrait */}
-                <img
-                  src={aboutImg}
-                  alt="Kashif Shahzad"
-                  className="w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.04] transition-all duration-700 ease-out group-hover:scale-[1.03]"
-                />
-
-                {/* Mouse-Tracked Spotlight Sweep */}
-                <motion.div
-                  className="absolute inset-0 pointer-events-none mix-blend-overlay transition-opacity duration-300"
-                  style={{
-                    background: spotlightBg,
-                    opacity: isCardHovered ? 1 : 0,
-                  }}
-                />
-
-                {/* Bottom Shadow for Signature */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-
-                {/* Monoline Signature in Primary Background Tint */}
-                <div className="absolute bottom-4 right-4 z-20 select-none">
-                  <span 
-                    className="text-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] transition-colors duration-300"
-                    style={{ 
-                      fontFamily: "'Herr Von Muellerhoff', cursive",
-                      color: 'var(--primary-background)',
-                    }}
-                  >
-                    Kashif Shahzad
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );

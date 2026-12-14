@@ -143,7 +143,7 @@ export const ExperienceSection: React.FC = () => {
           className="mb-16"
         >
           <h2
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] tracking-tight uppercase leading-[0.85] select-none"
+            className="text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] tracking-tight uppercase leading-[0.85] select-none"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             <span 
@@ -231,7 +231,7 @@ export const ExperienceSection: React.FC = () => {
                   data-cursor="view"
                   whileHover={{ y: -4, boxShadow: '0 16px 36px -10px rgba(20, 33, 61, 0.1)' }}
                   transition={{ duration: 0.3 }}
-                  className="ml-14 md:ml-12 pl-2 w-full max-w-2xl p-6 sm:p-7 rounded-sm shadow-sm transition-all duration-300"
+                  className="flex-1 min-w-0 ml-11 sm:ml-14 md:ml-12 w-auto max-w-2xl p-5 sm:p-7 rounded-sm shadow-sm transition-all duration-300"
                   style={{
                     backgroundColor: 'var(--card-background)',
                     border: '1px solid var(--border-subtle)',

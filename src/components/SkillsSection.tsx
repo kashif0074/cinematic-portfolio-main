@@ -12,6 +12,7 @@ interface SkillItem {
 
 interface SkillCategory {
   id: string;
+  tabLabel: string;
   title: string;
   badge: string;
   stat: string;
@@ -23,79 +24,85 @@ interface SkillCategory {
 const skillCategories: SkillCategory[] = [
   {
     id: 'ai',
+    tabLabel: 'AI & AUTOMATION',
     title: 'AI & AUTOMATION',
     badge: 'CORE INTELLIGENCE',
     stat: 'AGENTIC & RAG',
     summary:
-      'Designing autonomous multi-agent pipelines, vector retrieval RAG architectures, LLM fine-tuning and tool calling, predictive machine learning models, and enterprise workflow automation.',
+      'Designing autonomous multi-agent pipelines (LangGraph, AutoGen), vector & graph RAG architectures (pgvector, Neo4j), Groq LLM orchestration, QLoRA fine-tuning, and Playwright browser QA.',
     colSpan: 'lg:col-span-7',
     items: [
-      { name: 'LLM Integration', level: 96, status: 'EXPERT' },
-      { name: 'RAG & Vector Search', level: 95, status: 'EXPERT' },
+      { name: 'LangGraph & AutoGen', level: 95, status: 'EXPERT' },
+      { name: 'Groq API & LLM Orchestration', level: 96, status: 'EXPERT' },
+      { name: 'RAG & Vector Search (pgvector)', level: 95, status: 'EXPERT' },
       { name: 'Autonomous AI Agents', level: 94, status: 'EXPERT' },
-      { name: 'Machine Learning', level: 90, status: 'ADVANCED' },
-      { name: 'Scikit-learn', level: 88, status: 'ADVANCED' },
-      { name: 'Pandas & Data Analysis', level: 92, status: 'ADVANCED' },
-      { name: 'Workflow Automation', level: 95, status: 'EXPERT' },
+      { name: 'Playwright & Automated QA', level: 92, status: 'PRODUCTION' },
+      { name: 'QLoRA Fine-Tuning & Ollama', level: 88, status: 'ADVANCED' },
+      { name: 'HeyGen & Edge Neural TTS', level: 90, status: 'PRODUCTION' },
+      { name: 'Tavily & Search Pipelines', level: 91, status: 'PRODUCTION' },
     ],
   },
   {
     id: 'frontend',
+    tabLabel: 'FRONTEND',
     title: 'FRONTEND DEVELOPMENT',
     badge: 'INTERFACES & APPS',
-    stat: 'WEB & MOBILE',
+    stat: 'WEB & INTERACTIVE',
     summary:
-      'Crafting high-performance client architectures, cross-platform mobile apps with React Native, modern UI component systems, and pixel-precise responsive web experiences.',
+      'Crafting high-performance React & Next.js platforms, interactive Streamlit AI studios, Web Audio / Canvas voice avatars, and responsive Tailwind CSS & Bootstrap 5.3 interfaces.',
     colSpan: 'lg:col-span-5',
     items: [
-      { name: 'React.js', level: 98, status: 'EXPERT' },
-      { name: 'Next.js', level: 95, status: 'EXPERT' },
-      { name: 'React Native', level: 90, status: 'ADVANCED' },
-      { name: 'TypeScript', level: 94, status: 'EXPERT' },
-      { name: 'JavaScript (ES6+)', level: 96, status: 'EXPERT' },
-      { name: 'Tailwind CSS', level: 96, status: 'EXPERT' },
-      { name: 'Three.js / WebGL', level: 86, status: 'ADVANCED' },
+      { name: 'React.js (18 & 19)', level: 98, status: 'EXPERT' },
+      { name: 'Next.js (App Router)', level: 95, status: 'EXPERT' },
+      { name: 'TypeScript & JavaScript', level: 96, status: 'EXPERT' },
+      { name: 'Tailwind CSS & Bootstrap 5.3', level: 96, status: 'EXPERT' },
+      { name: 'Streamlit AI Interfaces', level: 92, status: 'PRODUCTION' },
+      { name: 'HTML5 Canvas & Web Audio', level: 88, status: 'ADVANCED' },
     ],
   },
   {
     id: 'backend',
+    tabLabel: 'BACKEND',
     title: 'BACKEND DEVELOPMENT',
     badge: 'DISTRIBUTED ARCHITECTURE',
     stat: 'HIGH CONCURRENCY',
     summary:
-      'Building fault-tolerant server systems, high-concurrency microservices, robust RESTful APIs, and hardened authentication frameworks with JWT and OAuth protocols.',
+      'Building fault-tolerant Python (FastAPI, Flask), Node.js, and ASP.NET Core backends, BullMQ background worker queues, WebSockets, Pytest suites, and hardened JWT/OAuth security.',
     colSpan: 'lg:col-span-5',
     items: [
-      { name: 'Node.js', level: 95, status: 'EXPERT' },
-      { name: 'Express.js', level: 94, status: 'EXPERT' },
-      { name: 'Python (FastAPI / Flask)', level: 92, status: 'EXPERT' },
+      { name: 'Python (FastAPI / Flask)', level: 96, status: 'EXPERT' },
+      { name: 'Node.js & Express.js', level: 95, status: 'EXPERT' },
       { name: 'C# / ASP.NET Core', level: 88, status: 'ADVANCED' },
-      { name: 'RESTful APIs', level: 97, status: 'EXPERT' },
-      { name: 'JWT & OAuth', level: 94, status: 'PRODUCTION' },
-      { name: 'Docker Containers', level: 90, status: 'PRODUCTION' },
+      { name: 'RESTful APIs & WebSockets', level: 97, status: 'EXPERT' },
+      { name: 'BullMQ & Background Queues', level: 91, status: 'PRODUCTION' },
+      { name: 'JWT, Next-Auth & Google OAuth', level: 94, status: 'PRODUCTION' },
+      { name: 'Pytest & API Testing', level: 92, status: 'PRODUCTION' },
+      { name: 'Uvicorn & Gunicorn', level: 90, status: 'PRODUCTION' },
     ],
   },
   {
     id: 'database',
+    tabLabel: 'DATABASES & CLOUD',
     title: 'DATABASES & CLOUD',
     badge: 'PERSISTENCE & DEVOPS',
     stat: 'CLOUD & DEPLOYMENT',
     summary:
-      'Engineering relational, document, and vector data layers with optimized query performance alongside modern CI/CD tooling, cloud deployments, and developer environments.',
+      'Engineering relational, vector, and graph data layers with PostgreSQL, pgvector, Neo4j 5, SQLite, and Redis alongside Docker Compose, CI/CD, and cloud deployments.',
     colSpan: 'lg:col-span-7',
     items: [
-      { name: 'PostgreSQL', level: 94, status: 'EXPERT' },
-      { name: 'MongoDB', level: 94, status: 'EXPERT' },
+      { name: 'PostgreSQL & pgvector', level: 94, status: 'EXPERT' },
+      { name: 'Neo4j 5 (GraphRAG)', level: 89, status: 'ADVANCED' },
+      { name: 'SQLite & Prisma 5 / EF Core', level: 93, status: 'EXPERT' },
+      { name: 'MongoDB Atlas', level: 93, status: 'EXPERT' },
       { name: 'Redis', level: 90, status: 'ADVANCED' },
-      { name: 'Supabase', level: 92, status: 'ADVANCED' },
-      { name: 'MySQL', level: 90, status: 'ADVANCED' },
-      { name: 'Git & GitHub', level: 96, status: 'EXPERT' },
-      { name: 'Postman', level: 94, status: 'PRODUCTION' },
-      { name: 'Docker & CI/CD', level: 92, status: 'PRODUCTION' },
+      { name: 'Docker & Docker Compose', level: 92, status: 'PRODUCTION' },
+      { name: 'Git, GitHub & CI/CD', level: 96, status: 'EXPERT' },
       { name: 'Vercel & Render', level: 92, status: 'PRODUCTION' },
     ],
   },
 ];
+
+const TOTAL_SKILLS = skillCategories.reduce((sum, cat) => sum + cat.items.length, 0);
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -187,7 +194,7 @@ export const SkillsSection: React.FC = () => {
         >
           <div>
             <h2
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.4rem] tracking-tight uppercase leading-[0.85] select-none"
+              className="text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[5.4rem] tracking-tight uppercase leading-[0.85] select-none"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
               <span 
@@ -210,10 +217,10 @@ export const SkillsSection: React.FC = () => {
           </div>
 
           {/* Quick Metrics Bar with Subtle Hover Lift */}
-          <div className="flex items-center gap-4 sm:gap-6 pt-2">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-5 pt-2">
             {[
-              { val: '30', label: 'TECHNOLOGIES' },
-              { val: '4', label: 'CORE DOMAINS', accent: true },
+              { val: String(TOTAL_SKILLS), label: 'TECHNOLOGIES' },
+              { val: String(skillCategories.length), label: 'CORE DOMAINS', accent: true },
               { val: '100%', label: 'PRODUCTION READY' },
             ].map((m, idx) => (
               <motion.div 
@@ -256,11 +263,11 @@ export const SkillsSection: React.FC = () => {
           style={{ borderBottom: '1px solid var(--border-subtle)' }}
         >
           {[
-            { id: 'all', label: 'ALL CAPABILITIES (30)' },
-            { id: 'ai', label: 'AI & AUTOMATION (7)' },
-            { id: 'frontend', label: 'FRONTEND (7)' },
-            { id: 'backend', label: 'BACKEND (7)' },
-            { id: 'database', label: 'DATABASES & CLOUD (9)' },
+            { id: 'all', label: `ALL CAPABILITIES (${TOTAL_SKILLS})` },
+            ...skillCategories.map((cat) => ({
+              id: cat.id,
+              label: `${cat.tabLabel} (${cat.items.length})`,
+            })),
           ].map((tab) => {
             const isActive = activeTab === tab.id;
             return (

@@ -52,42 +52,42 @@ export interface HealthcareProjectItem {
   };
 }
 
-export const healthcareProjects: HealthcareProjectItem[] = [
+const healthcareProjects: HealthcareProjectItem[] = [
   {
     id: 'prime-healthcares',
     name: 'Prime Healthcares',
-    subtitle: 'Healthcare Consultancy & MIPS Compliance Platform',
+    subtitle: 'Healthcare Consulting & MIPS',
     url: 'https://primehealthcaresllc.com/',
     description:
-      'Web platform for an American healthcare consultancy. Built to help medical practices manage MIPS clinical registry submissions, billing workflows, revenue cycle management, and ACO quality compliance.',
+      'Website for a US healthcare consulting firm helping clinics manage MIPS reporting, medical billing, and compliance.',
     technologies: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
     preview: {
       domain: 'primehealthcaresllc.com',
-      tagline: 'Healthcare Management Consulting',
-      headline: 'Operations & MIPS Compliance for Medical Practices',
+      tagline: 'Healthcare Consulting',
+      headline: 'MIPS Reporting & Billing Support',
       points: [
-        'Qualified MIPS registry data submission',
-        'Medical billing and revenue cycle tracking',
-        'Accountable Care Organization (ACO) reporting',
+        'MIPS registry submissions',
+        'Medical billing & revenue tracking',
+        'ACO compliance reporting',
       ],
     },
   },
   {
     id: 'evitals-rpm',
     name: 'eVitals RPM',
-    subtitle: 'Remote Patient Monitoring & Telehealth Platform',
+    subtitle: 'Remote Patient Monitoring',
     url: 'https://www.evitalsrpm.com/',
     description:
-      'Remote Patient Monitoring and Chronic Care Management platform connecting cellular diagnostic devices directly to clinician triage dashboards, with automated Medicare CPT billing tracking.',
+      'Platform connecting cellular health devices directly to clinician dashboards with Medicare CPT billing tracking.',
     technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
     preview: {
       domain: 'evitalsrpm.com',
-      tagline: 'Cellular Remote Patient Monitoring',
-      headline: 'Real-Time Patient Vitals & Clinical Triage',
+      tagline: 'Remote Patient Monitoring',
+      headline: 'Patient Vitals & Triage Dashboard',
       points: [
-        'Pre-configured cellular devices with zero patient setup',
-        'Prioritized clinical triage dashboard',
-        'Automated Medicare RPM and CCM CPT code tracking',
+        'Ready-to-use cellular devices',
+        'Clinician vitals dashboard',
+        'Medicare RPM & CCM billing',
       ],
     },
   },
@@ -110,15 +110,15 @@ export interface WebAppProjectItem {
   };
 }
 
-export const webAppProjects: WebAppProjectItem[] = [
+const webAppProjects: WebAppProjectItem[] = [
   {
     id: 'leadlens',
     name: 'LeadLens',
-    subtitle: 'Cold Email & Lead Generation Platform',
+    subtitle: 'Email Outreach & Lead Tracker',
     url: 'https://leadlens-ziff.onrender.com',
     githubUrl: 'https://github.com/kashif0074/Leadlens',
     description:
-      'Full-stack email outreach and lead tracking platform. Features server-side rendering, secure Google OAuth authentication, and background queue workers that handle automated email delivery and retries reliably.',
+      'Web app for running cold email campaigns and tracking leads, with Google login and Redis background queues.',
     technologies: [
       'Next.js 16',
       'React 19',
@@ -132,30 +132,30 @@ export const webAppProjects: WebAppProjectItem[] = [
       'Nodemailer',
     ],
     keyFeatures: [
-      'Server-side rendering and dynamic API routes with Next.js 16 App Router',
-      'Background job queues powered by BullMQ and Redis with automatic retries',
-      'Google OAuth login and Gmail API delivery through Nodemailer',
-      'Prisma ORM schema migrations for PostgreSQL and MongoDB',
+      'Next.js 16 App Router with API routes',
+      'BullMQ & Redis queues for email retries',
+      'Google OAuth login & Gmail sending',
+      'Prisma ORM for PostgreSQL and MongoDB',
     ],
     preview: {
       domain: 'leadlens-ziff.onrender.com',
-      tagline: 'Email Campaign & Queue Engine',
-      headline: 'Automated Lead Outreach & Queue Management',
+      tagline: 'Email Outreach App',
+      headline: 'Campaigns & Background Queues',
       points: [
-        'Next.js Server Components and API endpoints',
-        'Asynchronous BullMQ worker queues on Redis',
-        'Google OAuth and Prisma database integration',
+        'Next.js Server Components',
+        'BullMQ queues on Redis',
+        'Google OAuth & Prisma',
       ],
     },
   },
   {
     id: 'gym-management',
     name: 'Gym Management System',
-    subtitle: 'Facility Operations & Membership Platform',
+    subtitle: 'Gym Operations & Billing',
     url: 'https://github.com/kashif0074/Gymmanagementsystem',
     githubUrl: 'https://github.com/kashif0074/Gymmanagementsystem',
     description:
-      'Full-stack management system built to run day-to-day gym operations. Includes member onboarding, subscription billing, class scheduling, attendance check-ins, and a role-based admin dashboard.',
+      'Web app for managing gym memberships, class schedules, daily check-ins, and admin billing.',
     technologies: [
       'ASP.NET Core',
       'C#',
@@ -168,19 +168,19 @@ export const webAppProjects: WebAppProjectItem[] = [
       'Docker',
     ],
     keyFeatures: [
-      'Decoupled architecture: ASP.NET Core Web API backend with a React TypeScript frontend',
-      'Role-based portals: Public landing page, member self-service, and admin dashboard',
-      'Daily member check-in/out attendance logging and room capacity tracking',
-      'Subscription billing management and database migrations via EF Core',
+      'ASP.NET Core Web API + React frontend',
+      'Member portal and admin dashboard',
+      'Daily check-in attendance tracking',
+      'Subscription billing & EF Core migrations',
     ],
     preview: {
       domain: 'gymmanagementsystem.dev',
-      tagline: 'ASP.NET Core & React Architecture',
-      headline: 'Gym Operations, Member Lifecycle & Billing',
+      tagline: 'ASP.NET Core & React',
+      headline: 'Memberships, Attendance & Billing',
       points: [
-        'ASP.NET Core REST API with async EF Core queries',
-        'Public member portal and administrative dashboard',
-        'Attendance tracking and automated billing flows',
+        'ASP.NET Core REST API',
+        'Member & admin portals',
+        'Check-ins & billing flows',
       ],
     },
   },
@@ -203,15 +203,133 @@ export interface Door4ProjectItem {
   };
 }
 
-export const door4Projects: Door4ProjectItem[] = [
+export interface Door3ProjectItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  repoLabel: string;
+  statusLabel: string;
+  liveUrl?: string;
+  githubUrl?: string;
+  description: string;
+  technologies: string[];
+  highlights: { title: string; detail: string }[];
+  preview: {
+    domain: string;
+    tagline: string;
+    headline: string;
+    points: string[];
+  };
+  footerNote: string;
+}
+
+const door3Projects: Door3ProjectItem[] = [
+  {
+    id: 'ai-company',
+    name: 'Autonomous AI Software Company',
+    subtitle: 'Prompt-to-Website AI Builder',
+    repoLabel: 'ai-company-z28p.onrender.com',
+    statusLabel: 'Live',
+    liveUrl: 'https://ai-company-z28p.onrender.com/',
+    description:
+      'Type website requirements in Streamlit and a team of AI agents plans, writes the backend and pages, tests in Playwright, and exports a live preview + zip.',
+    technologies: [
+      'Python 3.11+',
+      'Streamlit',
+      'FastAPI',
+      'SQLite',
+      'Groq (gpt-oss-120b)',
+      'LangGraph',
+      'LangChain',
+      'Playwright',
+      'Pytest',
+      'Bootstrap 5.3',
+    ],
+    highlights: [
+      {
+        title: 'Multi-Agent Team',
+        detail: 'CEO, Architect, Designer, Backend, Frontend, QA, Auditor, and DevOps agents.',
+      },
+      {
+        title: 'Full-Stack or Static',
+        detail: 'Builds FastAPI + SQLite apps or static LocalStorage sites.',
+      },
+      {
+        title: 'Browser QA & Repair',
+        detail: 'Tests every page in Playwright and fixes issues automatically.',
+      },
+    ],
+    preview: {
+      domain: 'ai-company • streamlit + fastapi',
+      tagline: 'Multi-Agent Website Builder',
+      headline: 'Build & Test Websites From Prompts',
+      points: [
+        'Groq key rotation & Qwen2.5-Coder evals',
+        'Generates 1–12 pages & Bootstrap 5.3',
+        'Live preview & project.zip download',
+      ],
+    },
+    footerNote: 'Streamlit UI + CLI • ZIP Export',
+  },
+  {
+    id: 'job-tracker-api',
+    name: 'The AI Engineer Job Tracker',
+    subtitle: 'AI Job Search & Cover Letter App',
+    repoLabel: 'kashif0074/job-tracker-api',
+    statusLabel: 'Repository',
+    githubUrl: 'https://github.com/kashif0074/job-tracker-api',
+    description:
+      'Tracks job postings, matches resumes using pgvector search, maps skills in Neo4j, and uses 3 AI agents to write tailored cover letters.',
+    technologies: [
+      'Python 3.12',
+      'FastAPI',
+      'Next.js 14',
+      'PostgreSQL 16',
+      'pgvector',
+      'Neo4j 5',
+      'LangGraph',
+      'AutoGen',
+      'Playwright',
+      'Docker Compose',
+      'Pytest',
+    ],
+    highlights: [
+      {
+        title: 'Resume Matching (pgvector)',
+        detail: 'Matches 384-d resume embeddings against job descriptions.',
+      },
+      {
+        title: 'Skill Graph (Neo4j 5)',
+        detail: 'Finds related technical skills across job postings.',
+      },
+      {
+        title: 'Scraper & Cover Letter Crew',
+        detail: 'Playwright scraper + 3-agent AutoGen writing team.',
+      },
+    ],
+    preview: {
+      domain: 'github.com/kashif0074/job-tracker-api',
+      tagline: 'AI Job Tracker',
+      headline: 'Job Matching & Cover Letter Engine',
+      points: [
+        'Playwright job scraper',
+        '3-agent AutoGen cover letter crew',
+        'pgvector search & Neo4j skill graph',
+      ],
+    },
+    footerNote: 'Docker: 3 Containers • 22 / 22 Tests Passing',
+  },
+];
+
+const door4Projects: Door4ProjectItem[] = [
   {
     id: 'avatar-chat',
-    name: 'Avatar Chat (Ava Voice Assistant)',
-    subtitle: 'Browser-Based Voice Assistant with Real-Time Lip Sync',
+    name: 'Avatar Chat (Ava)',
+    subtitle: 'Browser Voice Assistant',
     url: 'https://ava-avatar-chat.onrender.com/',
     githubUrl: 'https://github.com/kashif0074/avatar-chat',
     description:
-      'Conversational AI avatar that runs entirely in the browser without requiring cloud GPUs. Combines Web Audio amplitude analysis for lip-sync, Microsoft Edge Neural voice synthesis, and fast Groq LLM inference for live speech responses with subtitles.',
+      'Talking AI avatar that runs in the browser without cloud GPUs, using Web Audio lip-sync, neural voice output, and Groq LLM replies.',
     technologies: [
       'JavaScript (ES6+)',
       'HTML5 Canvas',
@@ -225,31 +343,30 @@ export const door4Projects: Door4ProjectItem[] = [
       'pgvector',
     ],
     keyFeatures: [
-      'Client-side lip-sync using Web Audio envelope analysis and Canvas rendering',
-      'Natural voice output via Microsoft Edge Neural TTS with browser speech fallback',
-      'Low-latency conversational responses powered by Groq LLM',
-      'Live subtitle stream synchronized word-by-word with audio playback',
-      'Context retrieval pipeline ready for pgvector embeddings',
+      'Browser lip-sync via Web Audio & Canvas',
+      'Microsoft Edge Neural TTS voice output',
+      'Fast Groq LLM replies with live subtitles',
+      'pgvector context retrieval support',
     ],
     preview: {
       domain: 'ava-avatar-chat.onrender.com',
-      tagline: 'Browser-Native Talking Avatar',
-      headline: 'Voice AI Assistant with Synchronized Lip Sync',
+      tagline: 'Browser Voice Avatar',
+      headline: 'Talking AI Assistant With Lip Sync',
       points: [
-        'Zero-GPU audio envelope lip-sync in the browser',
-        'Microsoft Edge Neural voice synthesis',
-        'Sub-second responses via Groq LLM inference',
+        'Zero-GPU browser lip-sync',
+        'Edge Neural voice output',
+        'Fast Groq LLM responses',
       ],
     },
   },
   {
     id: 'cms-provider-directory',
     name: 'CMS Medicare Provider Directory',
-    subtitle: 'Healthcare Provider Directory & Contact Research Engine',
+    subtitle: 'Medicare Provider Search',
     url: 'https://cms-provider-directory.onrender.com/',
     githubUrl: 'https://github.com/kashif0074/cms-provider-directory',
     description:
-      'Search platform querying over 2 million live CMS Medicare records. Includes an automated research pipeline that identifies official clinic websites, hospital affiliations, LinkedIn profiles, and verified work emails without pattern guessing.',
+      'Searches 2M+ live CMS Medicare provider records and finds verified clinic websites and public work emails.',
     technologies: [
       'Python 3.13',
       'Flask 3.1',
@@ -260,25 +377,25 @@ export const door4Projects: Door4ProjectItem[] = [
       'Vanilla JavaScript',
     ],
     keyFeatures: [
-      'Live search and pagination across 2M+ official CMS Medicare provider records',
-      'Multi-step contact pipeline finding verified public emails and clinic websites',
-      'Strict verification filters excluding generic aggregator and scraper directories',
-      'In-memory query caching, SSRF network protection, and CSV/JSON data export',
+      'Search across 2M+ CMS Medicare records',
+      'Finds clinic sites and verified work emails',
+      'Blocks generic directory/scraper domains',
+      'Query caching & CSV/JSON export',
     ],
     preview: {
       domain: 'cms-provider-directory.onrender.com',
-      tagline: 'CMS Medicare Search Engine',
-      headline: 'Provider Lookup & Verified Contact Discovery',
+      tagline: 'Medicare Search Engine',
+      headline: 'Provider Lookup & Contact Finder',
       points: [
-        'Direct integration with CMS DataStore API',
-        'Automated multi-source contact research workflow',
-        'Verified email discovery with aggregator filtering',
+        'CMS DataStore API integration',
+        'Verified clinic & email lookup',
+        'CSV & JSON export',
       ],
     },
   },
 ];
 
-export const projectsList: ProjectData[] = [
+const projectsList: ProjectData[] = [
   {
     id: 'rpm-ai',
     number: '01',
@@ -296,14 +413,14 @@ export const projectsList: ProjectData[] = [
       name: 'Royal Blue',
     },
     summary:
-      'Production healthcare platforms built for medical business consultancy, MIPS compliance, and remote patient monitoring.',
+      'Live websites for Prime Healthcares (MIPS & billing) and eVitals RPM (patient monitoring).',
     description:
-      'Two production healthcare websites: Prime Healthcares LLC, supporting clinical practices with MIPS registry reporting and billing, and eVitals RPM, connecting cellular diagnostic devices directly to clinician review workflows.',
+      'Two live healthcare websites: Prime Healthcares LLC for medical consulting and MIPS reporting, and eVitals RPM for remote patient monitoring.',
     features: [
-      'Prime Healthcares LLC: Medical consultancy, MIPS clinical registry submission, and billing management',
-      'eVitals RPM: Turnkey cellular Remote Patient Monitoring with real-time vitals triage',
-      'Direct integration with Medicare CPT billing codes and clinical practice workflows',
-      'Fully responsive interfaces with live public deployments',
+      'Prime Healthcares: MIPS registry & billing',
+      'eVitals RPM: Patient vitals dashboard',
+      'Medicare CPT billing tracking',
+      'Live public deployments',
     ],
     techStack: [
       'React',
@@ -352,14 +469,14 @@ export const projectsList: ProjectData[] = [
       name: 'Charcoal Slate',
     },
     summary:
-      'Full-stack applications built with Next.js 16, BullMQ background queues, ASP.NET Core Web API, and React.',
+      'LeadLens email outreach app (Next.js & Redis) and Gym Management System (ASP.NET Core & React).',
     description:
-      'Two production web systems: LeadLens, a lead generation and automated email campaign engine powered by Redis worker queues, and Gym Management System, a decoupled facility operations platform with membership management and attendance logging.',
+      'Two full-stack web apps: LeadLens for cold email campaigns with Redis queues, and Gym Management System for memberships, check-ins, and billing.',
     features: [
-      'LeadLens: Next.js 16 App Router, BullMQ Redis background worker queues, and Google OAuth',
-      'Gym Management System: ASP.NET Core Web API, C#, Entity Framework Core, and React 18',
-      'Role-based admin portals, member self-service dashboards, and automated billing flows',
-      'Production-ready codebases with public live demos and GitHub repositories',
+      'LeadLens: Next.js 16, BullMQ Redis queues, Google OAuth',
+      'Gym System: ASP.NET Core, C#, EF Core, React 18',
+      'Member portals & admin dashboards',
+      'Live demo & GitHub repos',
     ],
     techStack: [
       'Next.js 16',
@@ -396,12 +513,12 @@ export const projectsList: ProjectData[] = [
   {
     id: 'release-radar',
     number: '03',
-    title: 'The AI Engineer Job Tracker',
+    title: 'Agentic AI Systems',
     plaque: 'AGENTIC AI',
-    tagline: 'FastAPI, Next.js 14, LangGraph, AutoGen, pgvector & Neo4j',
-    category: 'AGENTIC AI PLATFORM',
-    badge: 'AGENTIC AI',
-    client: 'The AI Engineer Job Tracker',
+    tagline: 'Autonomous AI Software Company & The AI Engineer Job Tracker',
+    category: 'AGENTIC AI PLATFORMS',
+    badge: '2 AI SYSTEMS',
+    client: 'Autonomous AI Software Company & AI Job Tracker',
     doorColor: {
       base: '#6EA874',
       light: '#7FB985',
@@ -410,46 +527,44 @@ export const projectsList: ProjectData[] = [
       name: 'Sage Meadow',
     },
     summary:
-      'Multi-tenant Agentic AI platform combining semantic vector search, knowledge graphs, browser automation, and multi-agent workflows.',
+      'AI website builder (Streamlit, FastAPI, Playwright) and an AI Job Tracker (LangGraph, AutoGen, pgvector).',
     description:
-      'Full-stack AI application for tracking job applications and tailoring resumes. It features autonomous web scraping with Playwright, semantic matching via pgvector, graph relationship analysis in Neo4j, and a 3-agent AutoGen team that drafts and refines cover letters.',
+      'Two AI agent projects: Autonomous AI Software Company that builds and browser-tests websites from prompts, and The AI Engineer Job Tracker.',
     features: [
-      'Multi-Agent Collaboration: 3-agent AutoGen crew (Researcher, Writer, Critic) writing customized cover letters',
-      'Autonomous Browser Scraper: LangGraph state machine with headless Playwright to scrape postings reliably',
-      'Semantic Search & Matching: 384-dimensional vector embeddings with local sentence-transformers and pgvector',
-      'Skill Knowledge Graph: Neo4j 5 graph queries to identify co-occurring technical competencies across job markets',
+      'AI Software Company: 8-agent website builder',
+      'Builds FastAPI + SQLite or static sites',
+      'Job Tracker: Playwright scraper & AutoGen crew',
+      'pgvector search & Neo4j skill graph',
     ],
     techStack: [
-      'Python 3.12',
+      'Python 3.11+',
       'FastAPI',
-      'Next.js 14',
-      'TypeScript',
-      'PostgreSQL 16',
-      'pgvector',
-      'Neo4j 5',
+      'Streamlit',
       'LangGraph',
       'AutoGen',
+      'Groq API',
       'Playwright',
-      'Docker Compose',
+      'SQLite / pgvector',
+      'Neo4j 5',
     ],
     metrics: [
-      { label: 'AI AGENTS', value: 'AutoGen & LangGraph' },
-      { label: 'VECTOR DB', value: 'pgvector (384-d)' },
-      { label: 'GRAPH DB', value: 'Neo4j 5' },
+      { label: 'SYSTEMS', value: '2 AI Platforms' },
+      { label: 'ORCHESTRATION', value: 'LangGraph & AutoGen' },
+      { label: 'QA & TESTING', value: 'Playwright & Pytest' },
     ],
     mockup: {
       type: 'browser',
-      appName: 'AI Job Tracker',
-      appCategory: 'AGENTIC AI • MULTI-AGENT SYSTEM',
-      screenTitle: 'AI Engineer Job Tracker',
-      screenSubtitle: 'FastAPI • Next.js 14 • LangGraph • AutoGen',
+      appName: 'Agentic AI Systems',
+      appCategory: 'AGENTIC AI • MULTI-AGENT SYSTEMS',
+      screenTitle: 'Autonomous AI Software Company & Job Tracker',
+      screenSubtitle: 'FastAPI • Streamlit • LangGraph • Groq • Playwright',
       stats: [
-        { label: 'Multi-Agent', val: 'AutoGen Crew', isGood: true },
-        { label: 'Vector Search', val: 'pgvector', isGood: true },
-        { label: 'Knowledge Graph', val: 'Neo4j 5', isGood: true },
-        { label: 'Web Scraper', val: 'Playwright', isGood: true },
+        { label: 'Platform 1', val: 'AI Software Co.', isGood: true },
+        { label: 'Platform 2', val: 'AI Job Tracker', isGood: true },
+        { label: 'Agents', val: 'Multi-Agent Loops', isGood: true },
+        { label: 'QA', val: 'Playwright & Audit', isGood: true },
       ],
-      terminalLine: 'Multi-agent pipeline and vector index active.',
+      terminalLine: 'Multi-agent build and verification pipelines active.',
     },
     githubUrl: 'https://github.com/kashif0074/job-tracker-api',
     liveUrl: 'https://github.com/kashif0074/job-tracker-api',
@@ -471,14 +586,14 @@ export const projectsList: ProjectData[] = [
       name: 'Terracotta Orange',
     },
     summary:
-      'Production platforms for browser-native conversational voice AI and automated Medicare provider intelligence.',
+      'Avatar Chat browser voice assistant and CMS Medicare Provider Directory (2M+ records).',
     description:
-      'Two production systems: Avatar Chat, a zero-GPU conversational talking avatar running directly in the browser with neural voice synthesis and Groq LLM, and CMS Provider Directory, a Python platform querying 2M+ Medicare records with automated contact discovery.',
+      'Two live systems: Avatar Chat talking AI assistant in the browser, and CMS Medicare Provider Directory searching 2M+ records.',
     features: [
-      'Avatar Chat: Zero-GPU lip-sync using Web Audio envelope analysis, Edge Neural TTS, and low-latency Groq LLM',
-      'CMS Provider Directory: Live search across 2M+ Medicare records with multi-source contact research',
-      'Strict verification filters that exclude generic aggregators and prevent pattern guessing',
-      'Full open-source repositories and live public deployments on Render',
+      'Avatar Chat: Web Audio lip-sync & Groq replies',
+      'CMS Directory: Search 2M+ Medicare records',
+      'Finds verified clinic sites & work emails',
+      'Live public deployments',
     ],
     techStack: [
       'Python 3.13',
@@ -569,7 +684,7 @@ export const ProjectDoorsGallery: React.FC = () => {
             },
           },
         }}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 lg:gap-6 justify-items-center max-w-6xl mx-auto relative z-10 px-2 sm:px-4"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 xl:gap-6 justify-items-center max-w-7xl mx-auto relative z-10 px-2 sm:px-4"
       >
         {projectsList.map((project) => (
           <motion.div
@@ -607,23 +722,36 @@ export const ProjectDoorsGallery: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.4 }}
-            className="w-full max-w-6xl mx-auto mt-12 rounded-2xl border border-white/10 bg-[#0E131F] p-6 sm:p-8 md:p-10 shadow-2xl relative"
+            className="w-full max-w-6xl mx-auto mt-12 rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl relative"
+            style={{
+              backgroundColor: 'var(--primary-background)',
+              color: 'var(--primary-text)',
+              border: '1px solid var(--border-subtle)',
+            }}
           >
             {/* Top Navigation Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/10 gap-4">
+            <div
+              className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 gap-4"
+              style={{ borderBottom: '1px solid var(--border-subtle)' }}
+            >
               <div className="flex items-center space-x-3">
                 <Magnetic strength={0.25}>
                   <button
                     onClick={() => setOpenDoorId(null)}
                     data-cursor="magnetic"
-                    className="px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs font-medium tracking-wide transition-colors cursor-pointer flex items-center space-x-1.5"
+                    className="px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-opacity hover:opacity-85 cursor-pointer flex items-center space-x-1.5"
+                    style={{
+                      backgroundColor: 'var(--button-secondary)',
+                      color: 'var(--button-secondary-text)',
+                      border: '1px solid var(--border-subtle)',
+                    }}
                   >
                     <span>←</span>
                     <span>Back to Doors</span>
                   </button>
                 </Magnetic>
 
-                <span className="text-[11px] font-mono tracking-wider uppercase text-neutral-400">
+                <span className="text-[11px] font-mono tracking-wider uppercase" style={{ color: 'var(--muted-text)' }}>
                   Door 0{selectedProject.number} • {selectedProject.category}
                 </span>
               </div>
@@ -634,7 +762,12 @@ export const ProjectDoorsGallery: React.FC = () => {
                   <button
                     onClick={() => handleNavigateProject('prev')}
                     data-cursor="magnetic"
-                    className="px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white text-xs font-medium transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-opacity hover:opacity-85 cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--button-secondary)',
+                      color: 'var(--button-secondary-text)',
+                      border: '1px solid var(--border-subtle)',
+                    }}
                   >
                     ‹ Prev Door
                   </button>
@@ -643,7 +776,12 @@ export const ProjectDoorsGallery: React.FC = () => {
                   <button
                     onClick={() => handleNavigateProject('next')}
                     data-cursor="magnetic"
-                    className="px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white text-xs font-medium transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-opacity hover:opacity-85 cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--button-secondary)',
+                      color: 'var(--button-secondary-text)',
+                      border: '1px solid var(--border-subtle)',
+                    }}
                   >
                     Next Door ›
                   </button>
@@ -657,72 +795,83 @@ export const ProjectDoorsGallery: React.FC = () => {
             {selectedProject.id === 'rpm-ai' ? (
               <div className="py-6 sm:py-8 space-y-8">
                 <div className="max-w-2xl">
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white tracking-tight font-sans">
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight font-sans" style={{ color: 'var(--primary-text)' }}>
                     Healthcare Web Platforms
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-400 mt-2 leading-relaxed">
-                    Two live production websites developed for American healthcare organizations, delivering clinical business consultancy, MIPS compliance, and remote patient telemetry.
+                  <p className="text-xs sm:text-sm mt-2 leading-relaxed" style={{ color: 'var(--secondary-text)' }}>
+                    Two live healthcare websites built for medical consulting and remote patient monitoring.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                  {healthcareProjects.map((project) => (
+                  {healthcareProjects.map((project, idx) => (
                     <div
                       key={project.id}
-                      className="rounded-xl border border-white/10 bg-[#141A29] p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-white/20"
+                      className="rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-all shadow-sm hover:shadow-md"
+                      style={{
+                        backgroundColor: 'var(--card-background)',
+                        border: '1px solid var(--border-subtle)',
+                      }}
                     >
                       <div className="space-y-5">
-                        <div className="rounded-lg border border-white/10 bg-[#0B0F17] overflow-hidden shadow-md">
-                          <div className="px-3.5 py-2 bg-[#101522] border-b border-white/10 flex items-center justify-between text-[11px] font-mono text-neutral-400">
-                            <div className="flex items-center space-x-1.5">
-                              <span className="w-2 h-2 rounded-full bg-neutral-600 inline-block" />
-                              <span className="w-2 h-2 rounded-full bg-neutral-600 inline-block" />
-                              <span className="w-2 h-2 rounded-full bg-neutral-600 inline-block" />
-                            </div>
-                            <span className="text-neutral-300 font-sans tracking-wide">
+                        {/* Clean Editorial Card Top Bar */}
+                        <div
+                          className="flex items-center justify-between pb-4"
+                          style={{ borderBottom: '1px solid var(--border-subtle)' }}
+                        >
+                          <div className="flex items-center space-x-2.5">
+                            <span
+                              className="text-xs font-mono font-bold px-2 py-0.5 rounded-xs"
+                              style={{
+                                backgroundColor: 'var(--accent-light)',
+                                color: 'var(--accent-text)',
+                              }}
+                            >
+                              0{idx + 1}
+                            </span>
+                            <span className="text-xs font-mono tracking-wide" style={{ color: 'var(--muted-text)' }}>
                               {project.preview.domain}
                             </span>
-                            <span className="text-[10px] uppercase text-emerald-400 font-medium">
-                              Live
-                            </span>
                           </div>
-
-                          <div className="p-5 sm:p-6 bg-gradient-to-b from-[#101726] to-[#0B0F17] text-left space-y-3">
-                            <span className="text-[10px] font-mono tracking-wider uppercase text-sky-300 block font-medium">
-                              {project.preview.tagline}
-                            </span>
-                            <h5 className="text-sm sm:text-base font-semibold text-white leading-snug">
-                              {project.preview.headline}
-                            </h5>
-
-                            <div className="pt-2 space-y-1.5 border-t border-white/10">
-                              {project.preview.points.map((pt, idx) => (
-                                <div key={idx} className="flex items-center space-x-2 text-[11px] text-neutral-300">
-                                  <span className="w-1 h-1 rounded-full bg-sky-400" />
-                                  <span>{pt}</span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
+                          <span className="inline-flex items-center space-x-1.5 text-[10px] font-mono uppercase tracking-wider text-emerald-600 font-semibold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span>Live</span>
+                          </span>
                         </div>
 
+                        {/* Project Title & Summary */}
                         <div>
-                          <h4 className="text-xl sm:text-2xl font-bold text-white font-sans tracking-tight">
+                          <h4 className="text-xl sm:text-2xl font-bold font-sans tracking-tight" style={{ color: 'var(--primary-text)' }}>
                             {project.name}
                           </h4>
-                          <span className="text-xs text-sky-300 font-medium block mt-0.5">
+                          <span className="text-xs font-semibold block mt-1" style={{ color: 'var(--accent-text)' }}>
                             {project.subtitle}
                           </span>
-                          <p className="text-xs sm:text-sm text-neutral-300 mt-2.5 leading-relaxed font-sans">
+                          <p className="text-xs sm:text-sm mt-3 leading-relaxed font-sans" style={{ color: 'var(--secondary-text)' }}>
                             {project.description}
                           </p>
+                        </div>
+
+                        {/* Key Highlights */}
+                        <div className="space-y-2 pt-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+                          {project.preview.points.map((pt, pIdx) => (
+                            <div key={pIdx} className="flex items-center space-x-2.5 text-xs" style={{ color: 'var(--secondary-text)' }}>
+                              <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: 'var(--accent-color)' }} />
+                              <span>{pt}</span>
+                            </div>
+                          ))}
                         </div>
 
                         <div className="flex flex-wrap gap-1.5 pt-1">
                           {project.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="px-2.5 py-0.5 text-[10.5px] font-mono rounded-sm bg-white/5 text-neutral-300 border border-white/10"
+                              className="px-2.5 py-0.5 text-[10.5px] font-mono rounded-sm"
+                              style={{
+                                backgroundColor: 'var(--card-subtle-background)',
+                                color: 'var(--secondary-text)',
+                                border: '1px solid var(--border-subtle)',
+                              }}
                             >
                               {tech}
                             </span>
@@ -730,21 +879,26 @@ export const ProjectDoorsGallery: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+                      <div className="pt-6 mt-6 flex items-center justify-between" style={{ borderTop: '1px solid var(--border-subtle)' }}>
                         <Magnetic strength={0.25}>
                           <a
                             href={project.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             data-cursor="magnetic"
-                            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md text-xs font-semibold tracking-wider uppercase transition-colors bg-[#1E293B] hover:bg-[#334155] text-white border border-white/15 shadow-sm"
+                            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md text-xs font-semibold tracking-wider uppercase transition-opacity hover:opacity-90 shadow-sm"
+                            style={{
+                              backgroundColor: 'var(--button-primary)',
+                              color: 'var(--button-text)',
+                              border: '1px solid var(--button-border)',
+                            }}
                           >
                             <span>Visit Website</span>
                             <span className="text-sm">↗</span>
                           </a>
                         </Magnetic>
 
-                        <span className="text-[10px] font-mono text-neutral-400">
+                        <span className="text-[10px] font-mono" style={{ color: 'var(--muted-text)' }}>
                           {project.preview.domain}
                         </span>
                       </div>
@@ -760,97 +914,92 @@ export const ProjectDoorsGallery: React.FC = () => {
                 
                 {/* Header Section */}
                 <div className="max-w-3xl">
-                  <span className="text-[11px] font-mono tracking-widest uppercase text-sky-400 font-semibold block mb-1">
+                  <span className="text-[11px] font-mono tracking-widest uppercase font-semibold block mb-1" style={{ color: 'var(--accent-text)' }}>
                     FULL-STACK WEB PLATFORMS
                   </span>
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white tracking-tight font-sans">
-                    Enterprise Web Applications
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight font-sans" style={{ color: 'var(--primary-text)' }}>
+                    Full-Stack Web Applications
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
-                    Two comprehensive full-stack web applications featuring Next.js 16 (React 19) with Redis BullMQ asynchronous queues, and ASP.NET Core Web API with Entity Framework Core and React.
+                  <p className="text-xs sm:text-sm mt-2 leading-relaxed" style={{ color: 'var(--secondary-text)' }}>
+                    Two full-stack web apps built with Next.js, Redis queues, ASP.NET Core, and React.
                   </p>
                 </div>
 
                 {/* 2 Clean & Balanced Web App Project Cards */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                  {webAppProjects.map((project) => (
+                  {webAppProjects.map((project, idx) => (
                     <div
                       key={project.id}
-                      className="rounded-xl border border-white/10 bg-[#141A29] p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-white/20"
+                      className="rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-all shadow-sm hover:shadow-md"
+                      style={{
+                        backgroundColor: 'var(--card-background)',
+                        border: '1px solid var(--border-subtle)',
+                      }}
                     >
                       <div className="space-y-5">
-                        
-                        {/* Minimal Browser Address Bar & Preview */}
-                        <div className="rounded-lg border border-white/10 bg-[#0B0F17] overflow-hidden shadow-md">
-                          <div className="px-3.5 py-2 bg-[#101522] border-b border-white/10 flex items-center justify-between text-[11px] font-mono text-neutral-400">
-                            <div className="flex items-center space-x-1.5">
-                              <span className="w-2 h-2 rounded-full bg-neutral-600 inline-block" />
-                              <span className="w-2 h-2 rounded-full bg-neutral-600 inline-block" />
-                              <span className="w-2 h-2 rounded-full bg-neutral-600 inline-block" />
-                            </div>
-                            <span className="text-neutral-300 font-sans tracking-wide text-xs">
+                        {/* Clean Editorial Card Top Bar */}
+                        <div
+                          className="flex items-center justify-between pb-4"
+                          style={{ borderBottom: '1px solid var(--border-subtle)' }}
+                        >
+                          <div className="flex items-center space-x-2.5">
+                            <span
+                              className="text-xs font-mono font-bold px-2 py-0.5 rounded-xs"
+                              style={{
+                                backgroundColor: 'var(--accent-light)',
+                                color: 'var(--accent-text)',
+                              }}
+                            >
+                              0{idx + 1}
+                            </span>
+                            <span className="text-xs font-mono tracking-wide" style={{ color: 'var(--muted-text)' }}>
                               {project.preview.domain}
                             </span>
-                            <span className="text-[10px] uppercase text-emerald-400 font-medium">
-                              Web App
-                            </span>
                           </div>
-
-                          <div className="p-5 sm:p-6 bg-gradient-to-b from-[#101726] to-[#0B0F17] text-left space-y-3">
-                            <span className="text-[10px] font-mono tracking-wider uppercase text-sky-300 block font-medium">
-                              {project.preview.tagline}
-                            </span>
-                            <h5 className="text-sm sm:text-base font-semibold text-white leading-snug">
-                              {project.preview.headline}
-                            </h5>
-
-                            <div className="pt-2 space-y-1.5 border-t border-white/10">
-                              {project.preview.points.map((pt, idx) => (
-                                <div key={idx} className="flex items-center space-x-2 text-[11px] text-neutral-300">
-                                  <span className="w-1 h-1 rounded-full bg-sky-400" />
-                                  <span>{pt}</span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
+                          <span className="inline-flex items-center space-x-1.5 text-[10px] font-mono uppercase tracking-wider text-emerald-600 font-semibold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span>Web App</span>
+                          </span>
                         </div>
 
                         {/* Project Titles & Description */}
                         <div>
-                          <h4 className="text-xl sm:text-2xl font-bold text-white font-sans tracking-tight">
+                          <h4 className="text-xl sm:text-2xl font-bold font-sans tracking-tight" style={{ color: 'var(--primary-text)' }}>
                             {project.name}
                           </h4>
-                          <span className="text-xs text-sky-300 font-medium block mt-0.5">
+                          <span className="text-xs font-semibold block mt-1" style={{ color: 'var(--accent-text)' }}>
                             {project.subtitle}
                           </span>
-                          <p className="text-xs sm:text-sm text-neutral-300 mt-2.5 leading-relaxed font-sans">
+                          <p className="text-xs sm:text-sm mt-3 leading-relaxed font-sans" style={{ color: 'var(--secondary-text)' }}>
                             {project.description}
                           </p>
                         </div>
 
                         {/* Key System Capabilities */}
-                        <div className="space-y-1.5 pt-2 border-t border-white/10">
-                          <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider font-semibold block mb-1">
-                            SYSTEM CAPABILITIES:
-                          </span>
+                        <div className="space-y-2 pt-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
                           {project.keyFeatures.map((feat, fIdx) => (
-                            <div key={fIdx} className="flex items-start space-x-2.5 text-xs text-neutral-200">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0" />
+                            <div key={fIdx} className="flex items-start space-x-2.5 text-xs" style={{ color: 'var(--secondary-text)' }}>
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0" />
                               <span className="leading-snug">{feat}</span>
                             </div>
                           ))}
                         </div>
 
                         {/* Tech Stack Pills */}
-                        <div className="pt-2 border-t border-white/10">
-                          <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider font-semibold block mb-1.5">
+                        <div className="pt-2" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+                          <span className="text-[10px] font-mono uppercase tracking-wider font-semibold block mb-1.5" style={{ color: 'var(--muted-text)' }}>
                             TECH STACK:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
                             {project.technologies.map((tech) => (
                               <span
                                 key={tech}
-                                className="px-2.5 py-0.5 text-[10.5px] font-mono rounded-sm bg-white/5 text-neutral-300 border border-white/10"
+                                className="px-2.5 py-0.5 text-[10.5px] font-mono rounded-sm"
+                                style={{
+                                  backgroundColor: 'var(--card-subtle-background)',
+                                  color: 'var(--secondary-text)',
+                                  border: '1px solid var(--border-subtle)',
+                                }}
                               >
                                 {tech}
                               </span>
@@ -861,14 +1010,19 @@ export const ProjectDoorsGallery: React.FC = () => {
                       </div>
 
                       {/* Action Links: Visit Web App & GitHub Source */}
-                      <div className="pt-6 mt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                      <div className="pt-6 mt-6 flex flex-wrap items-center justify-between gap-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
                         <Magnetic strength={0.25}>
                           <a
                             href={project.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             data-cursor="magnetic"
-                            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md text-xs font-semibold tracking-wider uppercase transition-colors bg-[#1E293B] hover:bg-[#334155] text-white border border-white/15 shadow-sm"
+                            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md text-xs font-semibold tracking-wider uppercase transition-opacity hover:opacity-90 shadow-sm"
+                            style={{
+                              backgroundColor: 'var(--button-primary)',
+                              color: 'var(--button-text)',
+                              border: '1px solid var(--button-border)',
+                            }}
                           >
                             <span>{project.id === 'leadlens' ? 'Visit Web App' : 'View Project'}</span>
                             <span className="text-sm">↗</span>
@@ -881,7 +1035,8 @@ export const ProjectDoorsGallery: React.FC = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             data-cursor="magnetic"
-                            className="text-xs font-mono text-neutral-400 hover:text-white transition-colors flex items-center space-x-1"
+                            className="text-xs font-mono transition-opacity hover:opacity-80 flex items-center space-x-1"
+                            style={{ color: 'var(--accent-text)' }}
                           >
                             <span>GitHub Source</span>
                             <span>↗</span>
@@ -901,64 +1056,72 @@ export const ProjectDoorsGallery: React.FC = () => {
                 
                 {/* Clean Header */}
                 <div className="max-w-2xl">
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white tracking-tight font-sans">
-                    Production Web Platforms
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight font-sans" style={{ color: 'var(--primary-text)' }}>
+                    AI Voice &amp; Data Systems
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-400 mt-2 leading-relaxed">
-                    Two live web applications: Avatar Chat real-time voice assistant and the CMS Medicare Provider Directory intelligence platform.
+                  <p className="text-xs sm:text-sm mt-2 leading-relaxed" style={{ color: 'var(--secondary-text)' }}>
+                    Two live apps: a browser voice AI avatar and a 2M+ Medicare provider search tool.
                   </p>
                 </div>
 
                 {/* 2 Clean & Minimal Project Cards */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                  {door4Projects.map((project) => (
+                  {door4Projects.map((project, idx) => (
                     <div
                       key={project.id}
-                      className="rounded-xl border border-white/10 bg-[#141A29] p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-white/20"
+                      className="rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-all shadow-sm hover:shadow-md"
+                      style={{
+                        backgroundColor: 'var(--card-background)',
+                        border: '1px solid var(--border-subtle)',
+                      }}
                     >
                       <div className="space-y-5">
-                        
-                        {/* Minimal Clean Website Preview Header */}
-                        <div className="rounded-lg border border-white/10 bg-[#0B0F17] overflow-hidden shadow-sm">
-                          <div className="px-4 py-2.5 bg-[#0E131E] border-b border-white/10 flex items-center justify-between text-xs font-mono text-neutral-400">
-                            <span className="text-neutral-300 font-sans tracking-wide">
+                        {/* Clean Editorial Card Top Bar */}
+                        <div
+                          className="flex items-center justify-between pb-4"
+                          style={{ borderBottom: '1px solid var(--border-subtle)' }}
+                        >
+                          <div className="flex items-center space-x-2.5">
+                            <span
+                              className="text-xs font-mono font-bold px-2 py-0.5 rounded-xs"
+                              style={{
+                                backgroundColor: 'var(--accent-light)',
+                                color: 'var(--accent-text)',
+                              }}
+                            >
+                              0{idx + 1}
+                            </span>
+                            <span className="text-xs font-mono tracking-wide" style={{ color: 'var(--muted-text)' }}>
                               {project.preview.domain}
                             </span>
-                            <span className="text-[10px] uppercase text-emerald-400 font-medium">
-                              Live
-                            </span>
                           </div>
-
-                          <div className="p-5 sm:p-6 bg-[#0E131E]/60 text-left space-y-2.5">
-                            <span className="text-[10px] font-mono tracking-wider uppercase text-neutral-400 block font-medium">
-                              {project.preview.tagline}
-                            </span>
-                            <h5 className="text-sm sm:text-base font-semibold text-white leading-snug">
-                              {project.preview.headline}
-                            </h5>
-
-                            <div className="pt-2 space-y-1.5 border-t border-white/10">
-                              {project.preview.points.map((pt, idx) => (
-                                <div key={idx} className="flex items-center space-x-2 text-[11px] text-neutral-300">
-                                  <span className="w-1 h-1 rounded-full bg-neutral-400" />
-                                  <span>{pt}</span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
+                          <span className="inline-flex items-center space-x-1.5 text-[10px] font-mono uppercase tracking-wider text-emerald-600 font-semibold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span>Live</span>
+                          </span>
                         </div>
 
                         {/* Project Details */}
                         <div>
-                          <h4 className="text-xl sm:text-2xl font-bold text-white font-sans tracking-tight">
+                          <h4 className="text-xl sm:text-2xl font-bold font-sans tracking-tight" style={{ color: 'var(--primary-text)' }}>
                             {project.name}
                           </h4>
-                          <span className="text-xs text-neutral-400 font-medium block mt-0.5">
+                          <span className="text-xs font-semibold block mt-1" style={{ color: 'var(--accent-text)' }}>
                             {project.subtitle}
                           </span>
-                          <p className="text-xs sm:text-sm text-neutral-300 mt-2.5 leading-relaxed font-sans">
+                          <p className="text-xs sm:text-sm mt-3 leading-relaxed font-sans" style={{ color: 'var(--secondary-text)' }}>
                             {project.description}
                           </p>
+                        </div>
+
+                        {/* Key Highlights */}
+                        <div className="space-y-2 pt-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+                          {project.keyFeatures.map((feat, fIdx) => (
+                            <div key={fIdx} className="flex items-start space-x-2.5 text-xs" style={{ color: 'var(--secondary-text)' }}>
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
+                              <span className="leading-snug">{feat}</span>
+                            </div>
+                          ))}
                         </div>
 
                         {/* Minimal Tech Stack Pills */}
@@ -966,7 +1129,12 @@ export const ProjectDoorsGallery: React.FC = () => {
                           {project.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="px-2.5 py-0.5 text-[10.5px] font-mono rounded-xs bg-white/5 text-neutral-300 border border-white/10"
+                              className="px-2.5 py-0.5 text-[10.5px] font-mono rounded-xs"
+                              style={{
+                                backgroundColor: 'var(--card-subtle-background)',
+                                color: 'var(--secondary-text)',
+                                border: '1px solid var(--border-subtle)',
+                              }}
                             >
                               {tech}
                             </span>
@@ -976,14 +1144,19 @@ export const ProjectDoorsGallery: React.FC = () => {
                       </div>
 
                       {/* Clean Action Footer: One Simple Visit Website Button */}
-                      <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+                      <div className="pt-6 mt-6 flex items-center justify-between" style={{ borderTop: '1px solid var(--border-subtle)' }}>
                         <Magnetic strength={0.25}>
                           <a
                             href={project.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             data-cursor="magnetic"
-                            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md text-xs font-semibold tracking-wider uppercase transition-colors bg-[#1E293B] hover:bg-[#334155] text-white border border-white/15 shadow-sm"
+                            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md text-xs font-semibold tracking-wider uppercase transition-opacity hover:opacity-90 shadow-sm"
+                            style={{
+                              backgroundColor: 'var(--button-primary)',
+                              color: 'var(--button-text)',
+                              border: '1px solid var(--button-border)',
+                            }}
                           >
                             <span>Visit Website</span>
                             <span className="text-sm">↗</span>
@@ -996,7 +1169,8 @@ export const ProjectDoorsGallery: React.FC = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             data-cursor="magnetic"
-                            className="text-xs font-mono text-neutral-400 hover:text-white transition-colors flex items-center space-x-1"
+                            className="text-xs font-mono transition-opacity hover:opacity-80 flex items-center space-x-1"
+                            style={{ color: 'var(--accent-text)' }}
                           >
                             <span>GitHub</span>
                             <span>↗</span>
@@ -1010,209 +1184,204 @@ export const ProjectDoorsGallery: React.FC = () => {
               </div>
             ) : (
               /* ========================================================================= */
-              /* DOOR 03: THE AI ENGINEER JOB TRACKER (CLEAN & MINIMAL AGENTIC AI)         */
+              /* DOOR 03: AGENTIC AI SYSTEMS (AI Software Company & AI Job Tracker)        */
               /* ========================================================================= */
               <div className="py-6 sm:py-8 space-y-8">
                 
                 {/* Clean Header */}
                 <div className="max-w-3xl">
-                  <span className="text-[11px] font-mono tracking-widest uppercase text-emerald-400 font-semibold block mb-1">
-                    AGENTIC AI • FULL-STACK PLATFORM
+                  <span className="text-[11px] font-mono tracking-widest uppercase font-semibold block mb-1" style={{ color: 'var(--accent-text)' }}>
+                    AGENTIC AI • MULTI-AGENT PLATFORMS
                   </span>
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white tracking-tight font-sans">
-                    The AI Engineer Job Tracker
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight font-sans" style={{ color: 'var(--primary-text)' }}>
+                    Agentic AI Systems
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
-                    A production-grade, multi-tenant Agentic AI application combining semantic vector search, knowledge graph skill traversal, Playwright browser scraping, and multi-agent orchestration for job application tracking.
+                  <p className="text-xs sm:text-sm mt-2 leading-relaxed" style={{ color: 'var(--secondary-text)' }}>
+                    Two AI agent projects: an automated website builder and an AI job application tracker.
                   </p>
                 </div>
 
-                {/* Clean 2-Column Showcase Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                  
-                  {/* Left Column: Repository Preview & Core Overview */}
-                  <div className="lg:col-span-6 flex flex-col justify-between rounded-xl border border-white/10 bg-[#141A29] p-6 sm:p-7 transition-colors hover:border-white/20">
-                    <div className="space-y-5">
-                      
-                      {/* Minimal Browser Address Bar & Preview */}
-                      <div className="rounded-lg border border-white/10 bg-[#0B0F17] overflow-hidden shadow-sm">
-                        <div className="px-4 py-2.5 bg-[#0E131E] border-b border-white/10 flex items-center justify-between text-xs font-mono text-neutral-400">
-                          <span className="text-neutral-300 font-sans tracking-wide">
-                            github.com/kashif0074/job-tracker-api
-                          </span>
-                          <span className="text-[10px] uppercase text-emerald-400 font-medium">
-                            Repository
-                          </span>
-                        </div>
-
-                        <div className="p-5 sm:p-6 bg-[#0E131E]/60 text-left space-y-2.5">
-                          <span className="text-[10px] font-mono tracking-wider uppercase text-neutral-400 block font-medium">
-                            Agentic AI & Knowledge Graph Architecture
-                          </span>
-                          <h5 className="text-sm sm:text-base font-semibold text-white leading-snug">
-                            Semantic Job Matching & Multi-Agent Cover Letter Engine
-                          </h5>
-
-                          <div className="pt-2 space-y-1.5 border-t border-white/10">
-                            {[
-                              'Autonomous Scraper: LangGraph state machine with Playwright browser automation',
-                              'Multi-Agent Workflows: 3-agent AutoGen team (Researcher, Writer, Critic)',
-                              'Semantic Matching & Knowledge Graph: pgvector search with Neo4j 5 traversal',
-                            ].map((pt, idx) => (
-                              <div key={idx} className="flex items-center space-x-2 text-[11px] text-neutral-300">
-                                <span className="w-1 h-1 rounded-full bg-emerald-400" />
-                                <span>{pt}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Project Details */}
-                      <div>
-                        <h4 className="text-xl sm:text-2xl font-bold text-white font-sans tracking-tight">
-                          The AI Engineer Job Tracker
-                        </h4>
-                        <span className="text-xs text-neutral-400 font-medium block mt-0.5">
-                          FastAPI • Next.js 14 • LangGraph • AutoGen • pgvector & Neo4j
-                        </span>
-                        <p className="text-xs sm:text-sm text-neutral-300 mt-2.5 leading-relaxed font-sans">
-                          Full-stack Agentic AI application for tracking job opportunities and optimizing applications. Features an autonomous browser scraper, semantic resume-to-job matching with pgvector, graph relationship analysis in Neo4j, and a collaborative 3-agent AutoGen crew for tailoring cover letters.
-                        </p>
-                      </div>
-
-                      {/* Tech Stack Pills */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {[
-                          'Python 3.12',
-                          'FastAPI',
-                          'Next.js 14',
-                          'PostgreSQL 16',
-                          'pgvector',
-                          'Neo4j 5',
-                          'LangGraph',
-                          'AutoGen',
-                          'Playwright',
-                          'Docker Compose',
-                          'Pytest',
-                        ].map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-0.5 text-[10.5px] font-mono rounded-xs bg-white/5 text-neutral-300 border border-white/10"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                    </div>
-
-                    {/* Action Button: View on GitHub */}
-                    <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
-                      <Magnetic strength={0.25}>
-                        <a
-                          href="https://github.com/kashif0074/job-tracker-api"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-cursor="magnetic"
-                          className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md text-xs font-semibold tracking-wider uppercase transition-colors bg-[#1E293B] hover:bg-[#334155] text-white border border-white/15 shadow-sm"
+                {/* 2-Column Showcase Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                  {door3Projects.map((project, idx) => (
+                    <div
+                      key={project.id}
+                      className="rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-all shadow-sm hover:shadow-md"
+                      style={{
+                        backgroundColor: 'var(--card-background)',
+                        border: '1px solid var(--border-subtle)',
+                      }}
+                    >
+                      <div className="space-y-5">
+                        {/* Clean Editorial Card Top Bar */}
+                        <div
+                          className="flex items-center justify-between pb-4"
+                          style={{ borderBottom: '1px solid var(--border-subtle)' }}
                         >
-                          <span>View on GitHub</span>
-                          <span className="text-sm">↗</span>
-                        </a>
-                      </Magnetic>
-
-                      <span className="text-xs font-mono text-neutral-400">
-                        kashif0074/job-tracker-api
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Right Column: 5 Core AI Architecture Paradigms */}
-                  <div className="lg:col-span-6 flex flex-col justify-between rounded-xl border border-white/10 bg-[#141A29] p-6 sm:p-7 shadow-xl">
-                    <div className="space-y-4">
-                      <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider font-semibold block">
-                        5 CORE AI SYSTEM CAPABILITIES:
-                      </span>
-
-                      <div className="space-y-3">
-                        <div className="p-3 rounded-lg bg-[#0E131E] border border-white/5 space-y-1">
-                          <span className="text-xs font-bold text-white block">
-                            1. LLM Skill Extraction (Groq)
+                          <div className="flex items-center space-x-2.5">
+                            <span
+                              className="text-xs font-mono font-bold px-2 py-0.5 rounded-xs"
+                              style={{
+                                backgroundColor: 'var(--accent-light)',
+                                color: 'var(--accent-text)',
+                              }}
+                            >
+                              0{idx + 1}
+                            </span>
+                            <span className="text-xs font-mono tracking-wide" style={{ color: 'var(--muted-text)' }}>
+                              {project.repoLabel}
+                            </span>
+                          </div>
+                          <span className="inline-flex items-center space-x-1.5 text-[10px] font-mono uppercase tracking-wider text-emerald-600 font-semibold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span>{project.statusLabel}</span>
                           </span>
-                          <p className="text-[11px] text-neutral-300 leading-relaxed">
-                            Parses job descriptions using Groq LLM with structured JSON output, extracting key technical competencies accurately without hallucination.
+                        </div>
+
+                        {/* Project Details */}
+                        <div>
+                          <h4 className="text-xl sm:text-2xl font-bold font-sans tracking-tight" style={{ color: 'var(--primary-text)' }}>
+                            {project.name}
+                          </h4>
+                          <span className="text-xs font-semibold block mt-1" style={{ color: 'var(--accent-text)' }}>
+                            {project.subtitle}
+                          </span>
+                          <p className="text-xs sm:text-sm mt-3 leading-relaxed font-sans" style={{ color: 'var(--secondary-text)' }}>
+                            {project.description}
                           </p>
                         </div>
 
-                        <div className="p-3 rounded-lg bg-[#0E131E] border border-white/5 space-y-1">
-                          <span className="text-xs font-bold text-white block">
-                            2. Semantic Search & RAG (pgvector)
-                          </span>
-                          <p className="text-[11px] text-neutral-300 leading-relaxed">
-                            Generates 384-dimensional resume embeddings using local sentence-transformers and calculates cosine similarity against job postings in pgvector.
-                          </p>
+                        {/* Core Architecture Highlights */}
+                        <div className="space-y-2">
+                          {project.highlights.map((item) => (
+                            <div
+                              key={item.title}
+                              className="p-3 rounded-lg space-y-0.5"
+                              style={{
+                                backgroundColor: 'var(--card-subtle-background)',
+                                border: '1px solid var(--border-subtle)',
+                              }}
+                            >
+                              <span className="text-xs font-semibold block" style={{ color: 'var(--primary-text)' }}>
+                                {item.title}
+                              </span>
+                              <p className="text-[11px] leading-relaxed" style={{ color: 'var(--secondary-text)' }}>
+                                {item.detail}
+                              </p>
+                            </div>
+                          ))}
                         </div>
 
-                        <div className="p-3 rounded-lg bg-[#0E131E] border border-white/5 space-y-1">
-                          <span className="text-xs font-bold text-white block">
-                            3. GraphRAG Knowledge Graph (Neo4j 5)
-                          </span>
-                          <p className="text-[11px] text-neutral-300 leading-relaxed">
-                            Traverses <code className="text-emerald-300 text-[10px]">{'(Job)-[:REQUIRES]->(Skill)'}</code> relationships in Neo4j to identify adjacent skills frequently required across postings.
-                          </p>
+                        {/* Tech Stack Pills */}
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {project.technologies.map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-2.5 py-0.5 text-[10.5px] font-mono rounded-xs"
+                              style={{
+                                backgroundColor: 'var(--card-subtle-background)',
+                                color: 'var(--secondary-text)',
+                                border: '1px solid var(--border-subtle)',
+                              }}
+                            >
+                              {tech}
+                            </span>
+                          ))}
                         </div>
 
-                        <div className="p-3 rounded-lg bg-[#0E131E] border border-white/5 space-y-1">
-                          <span className="text-xs font-bold text-white block">
-                            4. Autonomous Browser Scraper (LangGraph + Playwright)
-                          </span>
-                          <p className="text-[11px] text-neutral-300 leading-relaxed">
-                            A LangGraph state machine driving headless Playwright to scrape postings, navigate pages, and extract technical requirements.
-                          </p>
-                        </div>
-
-                        <div className="p-3 rounded-lg bg-[#0E131E] border border-white/5 space-y-1">
-                          <span className="text-xs font-bold text-white block">
-                            5. Multi-Agent Orchestration (Microsoft AutoGen)
-                          </span>
-                          <p className="text-[11px] text-neutral-300 leading-relaxed">
-                            A 3-agent crew (Researcher, Writer, Critic) collaborating to analyze job postings, draft targeted cover letters, and critique revisions before approval.
-                          </p>
-                        </div>
                       </div>
 
-                    </div>
+                      {/* Footer */}
+                      <div className="pt-6 mt-6 flex items-center justify-between gap-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+                        {project.liveUrl ? (
+                          <Magnetic strength={0.25}>
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              data-cursor="magnetic"
+                              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md text-xs font-semibold tracking-wider uppercase transition-opacity hover:opacity-90 shadow-sm"
+                              style={{
+                                backgroundColor: 'var(--button-primary)',
+                                color: 'var(--button-text)',
+                                border: '1px solid var(--button-border)',
+                              }}
+                            >
+                              <span>Visit Live App</span>
+                              <span className="text-sm">↗</span>
+                            </a>
+                          </Magnetic>
+                        ) : project.githubUrl ? (
+                          <Magnetic strength={0.25}>
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              data-cursor="magnetic"
+                              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md text-xs font-semibold tracking-wider uppercase transition-opacity hover:opacity-90 shadow-sm"
+                              style={{
+                                backgroundColor: 'var(--button-primary)',
+                                color: 'var(--button-text)',
+                                border: '1px solid var(--button-border)',
+                              }}
+                            >
+                              <span>View on GitHub</span>
+                              <span className="text-sm">↗</span>
+                            </a>
+                          </Magnetic>
+                        ) : (
+                          <span
+                            className="inline-flex items-center px-3.5 py-2 rounded-md text-[11px] font-mono uppercase tracking-wider"
+                            style={{
+                              backgroundColor: 'var(--accent-light)',
+                              color: 'var(--accent-text)',
+                              border: '1px solid var(--border-subtle)',
+                            }}
+                          >
+                            {project.footerNote}
+                          </span>
+                        )}
 
-                    <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-neutral-400">
-                      <span>Docker: 3 Containers Orchestrated</span>
-                      <span className="text-emerald-400">22 / 22 Tests Passing</span>
+                        <span className="text-xs font-mono" style={{ color: 'var(--muted-text)' }}>
+                          {project.repoLabel}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-
+                  ))}
                 </div>
 
               </div>
             )}
 
             {/* Bottom Quick Switcher Footer */}
-            <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-neutral-400 text-xs">
+            <div
+              className="mt-8 pt-4 flex flex-wrap items-center justify-between gap-3 text-xs"
+              style={{
+                borderTop: '1px solid var(--border-subtle)',
+                color: 'var(--muted-text)',
+              }}
+            >
               <span>Doors Gallery:</span>
-              <div className="flex items-center space-x-2">
-                {projectsList.map((p) => (
-                  <button
-                    key={p.id}
-                    onClick={() => setOpenDoorId(p.id)}
-                    data-cursor="pointer"
-                    className={`px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                      openDoorId === p.id 
-                        ? 'bg-white text-black font-semibold' 
-                        : 'bg-white/10 text-neutral-300 hover:bg-white/20'
-                    }`}
-                  >
-                    Door 0{p.number}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                {projectsList.map((p) => {
+                  const isActive = openDoorId === p.id;
+                  return (
+                    <button
+                      key={p.id}
+                      onClick={() => setOpenDoorId(p.id)}
+                      data-cursor="pointer"
+                      className="px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer"
+                      style={{
+                        backgroundColor: isActive ? 'var(--button-primary)' : 'var(--button-secondary)',
+                        color: isActive ? 'var(--button-text)' : 'var(--button-secondary-text)',
+                        border: '1px solid var(--border-subtle)',
+                        fontWeight: isActive ? 600 : 500,
+                      }}
+                    >
+                      Door 0{p.number}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

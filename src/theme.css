@@ -2,47 +2,47 @@
   /* ------------------------------------------------------------------------
      1. Main Theme Colors (Light Mode)
      ------------------------------------------------------------------------ */
-  --primary-background: #F4EDE0; /* Cream background */
-  --secondary-background: #EDE6D8; /* Slightly deeper cream for contrast */
+  --primary-background: #F4EDE0; /* Warm cream background */
+  --secondary-background: #ECE4D4; /* Deeper cream for section contrast */
   --card-background: #FFFFFF;
-  --card-subtle-background: #F2F4F1;
+  --card-subtle-background: #F8F5EE;
 
   /* ------------------------------------------------------------------------
      2. Typography Colors
      ------------------------------------------------------------------------ */
-  --primary-text: #14213D; /* Navy text */
-  --secondary-text: #14213D;
-  --muted-text: #5A5A5A;
-  --accent-text: #14213D;
+  --primary-text: #0F172A; /* Deep navy-slate for headings */
+  --secondary-text: #334155; /* Distinct slate for readable body copy */
+  --muted-text: #64748B;
+  --accent-text: #1D4ED8; /* Crisp cobalt accent */
 
   /* ------------------------------------------------------------------------
      3. Primary Button Colors
      ------------------------------------------------------------------------ */
   --button-primary: #14213D; /* Navy */
   --button-text: #FFFFFF;
-  --button-hover: #2C4A6F;
+  --button-hover: #1E3A5F;
   --button-hover-text: #FFFFFF;
 
   /* ------------------------------------------------------------------------
      4. Secondary Button Colors
      ------------------------------------------------------------------------ */
   --button-secondary: #FFFFFF;
-  --button-secondary-text: #14213D;
-  --button-secondary-hover: #E5E9E4;
+  --button-secondary-text: #0F172A;
+  --button-secondary-hover: #F1ECE1;
 
   /* ------------------------------------------------------------------------
      5. Borders & Dividers
      ------------------------------------------------------------------------ */
-  --border-color: #E2E8F0;
-  --border-subtle: #D8D8D8;
+  --border-color: #DCD4C6;
+  --border-subtle: #D6CFC2;
   --button-border: #14213D;
 
   /* ------------------------------------------------------------------------
      6. Accent & Interactive Elements
      ------------------------------------------------------------------------ */
-  --accent-color: #14213D; /* Navy */
-  --accent-secondary: #2C4A6F;
-  --accent-light: rgba(20, 33, 61, 0.08);
+  --accent-color: #2563EB; /* Cobalt blue */
+  --accent-secondary: #0D9488; /* Teal accent */
+  --accent-light: rgba(37, 99, 235, 0.08);
   --accent-gold: #B45309;
   --blue-accent: #2563EB;
   --teal-accent: #0D9488;
@@ -50,9 +50,9 @@
   /* ------------------------------------------------------------------------
      7. Shadows & Highlights
      ------------------------------------------------------------------------ */
-  --shadow-sm: 0 2px 8px rgba(20, 33, 61, 0.04);
-  --shadow-md: 0 10px 30px rgba(20, 33, 61, 0.06);
-  --shadow-lg: 0 20px 50px rgba(20, 33, 61, 0.10);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.10);
   --selection-bg: #14213D;
   --selection-text: #F4EDE0;
 }

@@ -49,7 +49,7 @@ His primary industry focus is Healthcare Technology and Remote Patient Monitorin
       'kashif', 'shahzad', 'about', 'bio', 'who is kashif', 'profile', 'engineer', 'developer',
       'background', 'overview', 'motto'
     ],
-    content: `Kashif Shahzad is an AI Engineer and Full-Stack Developer building scalable web and mobile applications, SaaS platforms, and intelligent automation systems. Across the full software development lifecycle, he works with React, Next.js, TypeScript, Node.js, Python, Docker, and CI/CD pipelines. His goal is to build smarter software, automate complex workflows, and deliver reliable, high-impact digital products.`,
+    content: `Kashif Shahzad is a Full-Stack & AI Engineer at Revive Medical Technologies Inc., building production healthcare platforms and multi-agent AI systems. Across the full development lifecycle, he works primarily with Python (FastAPI, Flask, Streamlit), TypeScript, React, Next.js, Node.js, ASP.NET Core, Docker, and PostgreSQL/pgvector. His focus is bridging solid backend engineering with practical AI—from healthcare RPM/MIPS systems to autonomous multi-agent builders and browser-native voice avatars.`,
   },
   {
     id: 'bio-domains',
@@ -161,10 +161,10 @@ Key Responsibilities:
       'autogen', 'groq', 'vector', 'lip sync', 'edge neural', 'sentence-transformers'
     ],
     content: `Kashif's AI and machine learning stack includes:
-- Agentic AI & Workflows: Multi-agent orchestration with Microsoft AutoGen (3-agent collaborative teams: Researcher, Writer, Critic) and state machines with LangGraph.
-- High-Speed LLM Inference: Groq Cloud API, structured JSON-mode output, and Edge Neural voice synthesis.
-- RAG & Vector Search: pgvector semantic search, local sentence-transformers, and Neo4j GraphRAG knowledge graphs.
-- Autonomous Web Automation: Playwright headless browser control integrated into agent workflows.
+- Agentic AI & Workflows: Multi-agent orchestration with Microsoft AutoGen (3-agent collaborative teams: Researcher, Writer, Critic) and state machines with LangGraph, including an 8-agent Autonomous AI Software Company pipeline.
+- High-Speed LLM Inference & Fine-Tuning: Groq Cloud API (with multi-key rotation), QLoRA fine-tuning, Ollama (Qwen2.5-Coder), structured JSON-mode output, and HeyGen / Edge Neural voice synthesis.
+- RAG & Vector Search: pgvector semantic search, local sentence-transformers, and Neo4j 5 GraphRAG knowledge graphs.
+- Autonomous Web & QA Automation: Playwright headless browser control and Pytest verification loops.
 - Audio AI: Browser-native Web Audio envelope analysis for zero-GPU lip-syncing.`,
   },
   {
@@ -187,6 +187,26 @@ Key Responsibilities:
   // =========================================================================
   // 4. PROJECTS
   // =========================================================================
+  {
+    id: 'proj-ai-company',
+    title: 'Autonomous AI Software Company (Multi-Agent Website Builder)',
+    category: 'project',
+    subcategory: 'ai-company',
+    source: 'Door 03 - Agentic AI Systems',
+    tags: [
+      'project', 'ai company', 'autonomous', 'software company', 'streamlit', 'fastapi',
+      'sqlite', 'groq', 'langgraph', 'playwright', 'bootstrap', 'website builder', 'agentic ai', 'live'
+    ],
+    url: 'https://ai-company-z28p.onrender.com/',
+    content: `Autonomous AI Software Company is a multi-agent website and full-stack app builder.
+Live URL: https://ai-company-z28p.onrender.com/
+Purpose & Core Architecture:
+- Streamlit Interface & CLI: Users enter plain-language website requirements and receive a live preview plus a downloadable project.zip.
+- 8-Agent Pipeline: CEO (splits requirements), Architect (plans pages, tables, access rules, endpoints), Designer (theme.css), Backend Developer (custom.py), Frontend Developers (1–12 pages), QA & Requirement Auditor (Playwright Chromium + quoted requirement checks with up to 3 repair rounds), and DevOps.
+- Dual Runtimes: Generates FastAPI + Uvicorn + SQLite full-stack apps (auth, CRUD, access rules, cart) or zero-backend LocalStorage static_site/ bundles with optional bundled Bootstrap 5.3.
+- LLM & Evaluation: Powered by Groq (openai/gpt-oss-120b) with multi-key rotation, alongside QLoRA fine-tuning and Ollama Qwen2.5-Coder 3B benchmarks.
+Technologies: Python 3.11+, Streamlit, FastAPI, SQLite, Groq API, LangGraph, LangChain, Playwright, Pytest, Bootstrap 5.3.`,
+  },
   {
     id: 'proj-leadlens',
     title: 'LeadLens (Cold Email & Lead Generation Platform)',

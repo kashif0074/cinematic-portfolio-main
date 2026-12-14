@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { animationConfig } from '../config/animationConfig';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 interface ContactItem {
   tag: string;
   label: string;
@@ -128,7 +130,7 @@ export const ContactSection: React.FC = () => {
                 className="mb-6"
               >
                 <h2
-                  className="text-5xl sm:text-6xl md:text-7xl tracking-tight uppercase leading-[0.85] select-none"
+                  className="text-[2.6rem] sm:text-6xl md:text-7xl tracking-tight uppercase leading-[0.85] select-none"
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                 >
                   <span 
@@ -210,16 +212,16 @@ export const ContactSection: React.FC = () => {
                   target={item.target}
                   rel={item.target ? 'noopener noreferrer' : undefined}
                   data-cursor="pointer"
-                  className="group relative flex items-center justify-between p-4 sm:p-4.5 rounded-sm border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md block"
+                  className="group relative flex items-center justify-between gap-2 p-3.5 sm:p-4.5 rounded-sm border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md block"
                   style={{
                     backgroundColor: 'var(--card-subtle-background)',
                     borderColor: 'var(--border-subtle)',
                   }}
                 >
-                  <div className="flex items-center space-x-4 min-w-0 flex-1">
+                  <div className="flex items-center space-x-3 sm:space-x-4 min-w-0 flex-1">
                     {/* Icon container */}
                     <div 
-                      className="w-10 h-10 rounded-sm flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-sm flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
                       style={{
                         backgroundColor: 'var(--card-background)',
                         color: 'var(--accent-color)',
@@ -230,17 +232,17 @@ export const ContactSection: React.FC = () => {
                     </div>
 
                     {/* Channel Text Details */}
-                    <div className="flex flex-col min-w-0 pr-3">
-                      <span className="text-[10px] font-mono tracking-wider uppercase font-bold text-neutral-400">
+                    <div className="flex flex-col min-w-0 pr-2">
+                      <span className="text-[10px] font-mono tracking-wider uppercase font-bold" style={{ color: 'var(--muted-text)' }}>
                         {item.tag}
                       </span>
                       <span 
-                        className="text-xs sm:text-[14px] font-mono font-semibold truncate group-hover:underline mt-0.5"
+                        className="text-[11.5px] sm:text-[14px] font-mono font-semibold truncate group-hover:underline mt-0.5"
                         style={{ color: 'var(--primary-text)' }}
                       >
                         {item.value}
                       </span>
-                      <span className="text-[11px] text-neutral-400 hidden sm:block mt-0.5">
+                      <span className="text-[11px] hidden sm:block mt-0.5" style={{ color: 'var(--muted-text)' }}>
                         {item.label}
                       </span>
                     </div>
@@ -300,7 +302,7 @@ export const ContactSection: React.FC = () => {
             className="text-[10px] font-mono"
             style={{ color: 'var(--muted-text)' }}
           >
-            © {new Date().getFullYear()} • ENGINEERED WITH PRECISION
+            © {CURRENT_YEAR} • ENGINEERED WITH PRECISION
           </span>
         </motion.div>
 

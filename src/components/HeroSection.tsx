@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { Magnetic } from './Magnetic';
 import { animationConfig } from '../config/animationConfig';
-import { useTheme } from '../context/ThemeContext';
+import heroPortrait from '../assets/IMG_9554.png';
 
 const heroContainerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -86,9 +86,40 @@ const navItems = [
 ];
 
 export const HeroSection: React.FC = () => {
-  const { isDark, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState<string>('');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isCardHovered, setIsCardHovered] = useState(false);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const spotlightX = useMotionValue(200);
+  const spotlightY = useMotionValue(200);
+
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), { damping: 25, stiffness: 180 });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), { damping: 25, stiffness: 180 });
+
+  const spotlightBg = useTransform(
+    [spotlightX, spotlightY],
+    ([x, y]) => `radial-gradient(circle 260px at ${x}px ${y}px, rgba(255,255,255,0.7), var(--accent-light), transparent 80%)`
+  );
+
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+    spotlightX.set(e.clientX - rect.left);
+    spotlightY.set(e.clientY - rect.top);
+  };
+
+  const handleCardMouseLeave = () => {
+    setIsCardHovered(false);
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   // High-precision scroll-based active section detection
   useEffect(() => {
@@ -147,18 +178,27 @@ export const HeroSection: React.FC = () => {
         color: 'var(--primary-text)',
       }}
     >
+      {/* Subtle Studio Ambient Glows */}
+      <div
+        className="absolute -top-24 -left-24 w-[34rem] h-[34rem] rounded-full blur-[160px] pointer-events-none opacity-25"
+        style={{ backgroundColor: 'var(--accent-color)' }}
+      />
+      <div
+        className="absolute bottom-0 right-0 w-[30rem] h-[30rem] rounded-full blur-[160px] pointer-events-none opacity-20"
+        style={{ backgroundColor: 'var(--accent-secondary)' }}
+      />
       {/* ================= 1. TOP NAVIGATION BAR ================= */}
       <motion.header
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-30 flex items-center justify-between w-full px-6 sm:px-12 lg:px-16 pt-6 pb-2 pointer-events-auto"
+        className="relative z-30 flex items-center justify-between w-full px-4 sm:px-10 lg:px-16 pt-5 sm:pt-6 pb-2 pointer-events-auto"
       >
         <Magnetic strength={0.2}>
           <a
             href="#"
             data-cursor="pointer"
-            className="text-xs sm:text-sm font-bold tracking-[0.35em] uppercase hover:opacity-75 transition-opacity inline-block"
+            className="text-[11px] sm:text-sm font-bold tracking-[0.2em] sm:tracking-[0.35em] uppercase hover:opacity-75 transition-opacity inline-block whitespace-nowrap"
             style={{ 
               fontFamily: "'Montserrat', sans-serif",
               color: 'var(--primary-text)',
@@ -210,57 +250,11 @@ export const HeroSection: React.FC = () => {
 
         {/* Right Action Items: Let's Talk CTA & Mobile Hamburger */}
         <div className="flex items-center space-x-2.5 sm:space-x-3">
-          {/* Animated Sun / Moon Theme Toggle */}
-          <Magnetic strength={0.3}>
-            <button
-              onClick={toggleTheme}
-              data-cursor="magnetic"
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="p-2 sm:p-2.5 rounded-sm border transition-all duration-300 cursor-pointer flex items-center justify-center shadow-xs hover:shadow-md"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                backgroundColor: 'var(--button-secondary)',
-                color: 'var(--primary-text)',
-              }}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {isDark ? (
-                  <motion.svg
-                    key="sun"
-                    initial={{ rotate: -90, scale: 0.6, opacity: 0 }}
-                    animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                    exit={{ rotate: 90, scale: 0.6, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="w-4 h-4 text-amber-300"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" />
-                  </motion.svg>
-                ) : (
-                  <motion.svg
-                    key="moon"
-                    initial={{ rotate: 90, scale: 0.6, opacity: 0 }}
-                    animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                    exit={{ rotate: -90, scale: 0.6, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="w-4 h-4 text-sky-500"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-                  </motion.svg>
-                )}
-              </AnimatePresence>
-            </button>
-          </Magnetic>
-
           <Magnetic strength={0.3}>
             <a
               href="#contact"
               data-cursor="magnetic"
-              className="group flex items-center space-x-2 text-[11px] tracking-[0.24em] font-semibold uppercase py-2.5 px-4 sm:px-6 transition-all duration-300 shadow-xs rounded-sm hover:shadow-md"
+              className="group flex items-center space-x-1.5 sm:space-x-2 text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.24em] font-semibold uppercase py-2 sm:py-2.5 px-3 sm:px-6 transition-all duration-300 shadow-xs rounded-sm hover:shadow-md whitespace-nowrap"
               style={{ 
                 fontFamily: "'Montserrat', sans-serif",
                 border: '1px solid var(--button-border)',
@@ -341,21 +335,6 @@ export const HeroSection: React.FC = () => {
                     {item.name}
                   </a>
                 ))}
-                <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between px-3">
-                  <span className="text-[11px] font-mono tracking-widest uppercase text-[var(--secondary-text)]">
-                    {isDark ? 'Dark Mode' : 'Light Mode'}
-                  </span>
-                  <button
-                    onClick={toggleTheme}
-                    className="px-3 py-1.5 rounded text-xs font-semibold uppercase flex items-center space-x-1.5 border border-[var(--border-subtle)] cursor-pointer"
-                    style={{
-                      backgroundColor: 'var(--button-secondary)',
-                      color: 'var(--primary-text)',
-                    }}
-                  >
-                    <span>{isDark ? '☀️ Light' : '🌙 Dark'}</span>
-                  </button>
-                </div>
               </motion.div>
             </>
           )}
@@ -363,20 +342,19 @@ export const HeroSection: React.FC = () => {
       </motion.header>
 
       {/* ================= 2. MAIN HERO LAYOUT ================= */}
-      <div className="relative z-20 flex-1 w-full flex flex-col md:flex-row items-center justify-between">
-        
-        {/* ================= LEFT-SIDE CONTENT CONTAINER ================= */}
-        <div className="w-full md:w-1/2 lg:w-[48%] xl:w-[46%] flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-8 sm:py-10 md:py-12 z-20">
+      <div className="relative z-20 flex-1 w-full flex items-center">
+        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center px-6 sm:px-12 lg:px-16 py-8 sm:py-10 md:py-12 z-20">
+          {/* ================= LEFT-SIDE CONTENT CONTAINER ================= */}
           <motion.div
             variants={heroContainerVariants}
             initial="hidden"
             animate="visible"
-            className="w-full max-w-xl flex flex-col justify-center my-auto"
+            className="lg:col-span-7 w-full max-w-2xl flex flex-col justify-center items-start text-left"
           >
             {/* Massive Condensed Headline with 5 Combined Animation Techniques */}
-            <div className="relative mb-2.5 sm:mb-3.5 select-none">
+            <div className="relative mb-3 sm:mb-4 select-none">
               <h1
-                className="text-5xl sm:text-6xl md:text-[3.5rem] lg:text-[4.5rem] xl:text-[5.5rem] tracking-tight uppercase leading-[0.88]"
+                className="text-[2.7rem] sm:text-6xl md:text-[4rem] lg:text-[4.8rem] xl:text-[5.5rem] tracking-tight uppercase leading-[0.88]"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
                 {/* Line 1: AI & FULL STACK (Character-by-character reveal from below) */}
@@ -407,9 +385,8 @@ export const HeroSection: React.FC = () => {
                   variants={engineerVariants}
                   className="block text-transparent bg-clip-text animate-gradient-travel select-none overflow-hidden"
                   style={{
-                    backgroundImage: isDark
-                      ? 'linear-gradient(90deg, #F4F7FB 0%, #668CFF 28%, #35D6BE 50%, #668CFF 72%, #F4F7FB 100%)'
-                      : 'linear-gradient(90deg, #14213D 0%, #2563EB 28%, #0D9488 50%, #2563EB 72%, #14213D 100%)',
+                    backgroundImage:
+                      'linear-gradient(90deg, #14213D 0%, #2563EB 28%, #0D9488 50%, #2563EB 72%, #14213D 100%)',
                     backgroundSize: '250% 100%',
                   }}
                 >
@@ -433,19 +410,17 @@ export const HeroSection: React.FC = () => {
               </p>
             </motion.div>
 
-            {/* 3-Line Description */}
+            {/* Description */}
             <motion.div
               variants={fadeUpVariants}
-              className="text-xs sm:text-[13px] md:text-sm font-normal leading-[1.65] tracking-wide max-w-lg mb-5 sm:mb-6 space-y-1"
+              className="text-xs sm:text-[13.5px] md:text-[14.5px] font-normal leading-[1.75] tracking-wide max-w-xl mb-6 sm:mb-7"
               style={{ 
                 fontFamily: "'Montserrat', sans-serif",
                 color: 'var(--secondary-text)',
               }}
             >
               <p>
-                I turn bold ideas into seamless digital experiences.
-                <br />
-                Where frontend meets powerful backend, and code transforms vision into impact.
+                Building multi-agent AI systems, healthcare platforms, and scalable full-stack web apps with Python, TypeScript, React, and Next.js.
               </p>
             </motion.div>
 
@@ -501,91 +476,132 @@ export const HeroSection: React.FC = () => {
                 </motion.a>
               </Magnetic>
             </motion.div>
+
+            {/* Compact Key Proof Strip */}
+            <motion.div
+              variants={fadeUpVariants}
+              className="mt-7 sm:mt-8 pt-5 sm:pt-6 w-full max-w-lg grid grid-cols-3 gap-3 sm:gap-6"
+              style={{ borderTop: '1px solid var(--border-subtle)' }}
+            >
+              <div>
+                <span
+                  className="block text-xl sm:text-2xl md:text-3xl leading-none"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif", color: 'var(--primary-text)' }}
+                >
+                  8+ PROJECTS
+                </span>
+                <span
+                  className="text-[8.5px] sm:text-[9.5px] font-mono tracking-[0.14em] sm:tracking-[0.18em] uppercase"
+                  style={{ color: 'var(--muted-text)' }}
+                >
+                  Live &amp; Production
+                </span>
+              </div>
+              <div>
+                <span
+                  className="block text-xl sm:text-2xl md:text-3xl leading-none"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif", color: 'var(--accent-text)' }}
+                >
+                  MULTI-AGENT
+                </span>
+                <span
+                  className="text-[8.5px] sm:text-[9.5px] font-mono tracking-[0.14em] sm:tracking-[0.18em] uppercase"
+                  style={{ color: 'var(--muted-text)' }}
+                >
+                  LangGraph &amp; Groq
+                </span>
+              </div>
+              <div>
+                <span
+                  className="block text-xl sm:text-2xl md:text-3xl leading-none"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif", color: 'var(--primary-text)' }}
+                >
+                  FULL-STACK
+                </span>
+                <span
+                  className="text-[8.5px] sm:text-[9.5px] font-mono tracking-[0.14em] sm:tracking-[0.18em] uppercase"
+                  style={{ color: 'var(--muted-text)' }}
+                >
+                  Python &amp; Next.js
+                </span>
+              </div>
+            </motion.div>
           </motion.div>
-        </div>
 
-        {/* ================= RIGHT-SIDE FULL-HEIGHT CINEMATIC VIDEO ================= */}
-        <div className="w-full md:absolute md:top-0 md:right-0 md:bottom-0 md:w-1/2 lg:w-[52%] xl:w-[54%] h-[420px] sm:h-[500px] md:h-full overflow-hidden flex items-center justify-end bg-[#0B0C10] z-10">
-          {/* Full-Height Hero Video with Smooth Reveal */}
-          <motion.div
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full h-full relative"
-          >
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full h-full object-cover"
-              style={{
-                objectPosition: '35% center',
-              }}
-            >
-              <source src="/videos/hero.mp4" type="video/mp4" />
-            </video>
-          </motion.div>
-
-          {/* Floating Quote & Signature Card with Tilt & Magnetic Response */}
-          <motion.div
-            initial={{ opacity: 0, x: 30, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-            transition={{ delay: 0.8, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ y: -4, boxShadow: '0 20px 40px -10px rgba(0,0,0,0.3)' }}
-            data-cursor="view"
-            className="hidden lg:flex flex-col items-start absolute bottom-6 right-6 xl:bottom-9 xl:right-9 z-20 select-none p-4 sm:p-5 rounded-sm shadow-xl backdrop-blur-md transition-all duration-300"
-            style={{
-              backgroundColor: 'var(--card-background)',
-              border: '1px solid var(--border-subtle)',
-            }}
-          >
-            {/* 1. Quote Mark */}
-            <span 
-              className="text-2xl leading-none font-serif mb-1.5"
-              style={{ color: 'var(--primary-text)' }}
-            >
-              “
-            </span>
-
-            {/* 2. Compact Two-Line Statement */}
-            <div 
-              className="text-[9.5px] sm:text-[10px] font-bold tracking-[0.24em] uppercase space-y-0.5 mb-2.5"
-              style={{ 
-                fontFamily: "'Montserrat', sans-serif",
-                color: 'var(--primary-text)',
-              }}
-            >
-              <p>CODE IS MY CRAFT.</p>
-              <p>IMPACT IS MY GOAL.</p>
-            </div>
-
-            {/* 3. Accent Line */}
-            <div 
-              className="w-24 h-[1.5px] mb-1.5"
-              style={{
-                background: 'linear-gradient(to right, var(--accent-color), transparent)',
-              }}
+          {/* ================= RIGHT-SIDE PORTRAIT FRAME ================= */}
+          <div className="lg:col-span-5 flex items-center justify-center lg:justify-end relative perspective-[1400px]">
+            <div
+              className="absolute -inset-6 blur-2xl rounded-3xl pointer-events-none opacity-45"
+              style={{ backgroundColor: 'var(--border-subtle)' }}
             />
 
-            {/* 4. Fine Monoline Calligraphy Signature */}
-            <div 
-              className="text-[2rem] font-normal leading-none -ml-0.5"
-              style={{ 
-                fontFamily: "'Herr Von Muellerhoff', 'Allura', cursive",
-                letterSpacing: '0.04em',
-                color: 'var(--primary-text)',
+            <motion.div
+              ref={cardRef}
+              data-cursor="view"
+              onMouseMove={handleCardMouseMove}
+              onMouseEnter={() => setIsCardHovered(true)}
+              onMouseLeave={handleCardMouseLeave}
+              initial={{ opacity: 0, scale: 0.95, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 1.0, ease: animationConfig.easings.luxury }}
+              className="relative p-3 sm:p-3.5 rounded-sm shadow-md cursor-pointer group transition-all duration-500"
+              style={{
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d',
+                backgroundColor: 'var(--card-background)',
+                border: '1px solid var(--border-subtle)',
               }}
             >
-              Kashif Shahzad
-            </div>
-          </motion.div>
-        </div>
+              <div
+                className="relative overflow-hidden w-[260px] sm:w-[320px] lg:w-[350px] aspect-[4/5] rounded-sm"
+                style={{ backgroundColor: 'var(--card-subtle-background)' }}
+              >
+                <img
+                  src={heroPortrait}
+                  alt="Kashif Shahzad"
+                  className="w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.04] transition-all duration-700 ease-out group-hover:scale-[1.03]"
+                />
 
+                <motion.div
+                  className="absolute inset-0 pointer-events-none mix-blend-overlay transition-opacity duration-300"
+                  style={{
+                    background: spotlightBg,
+                    opacity: isCardHovered ? 1 : 0,
+                  }}
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
+
+                <div className="absolute bottom-4 right-4 z-20 select-none">
+                  <span
+                    className="text-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] transition-colors duration-300"
+                    style={{
+                      fontFamily: "'Herr Von Muellerhoff', cursive",
+                      color: 'var(--primary-background)',
+                    }}
+                  >
+                    Kashif Shahzad
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Spacer */}
-      <div className="h-4 sm:h-6 relative z-20 pointer-events-none" />
+      {/* Subtle Bottom Scroll Indicator */}
+      <div className="relative z-20 flex justify-center pb-5 pt-2">
+        <a
+          href="#about"
+          data-cursor="pointer"
+          className="group inline-flex flex-col items-center space-y-1.5 text-[9.5px] font-mono tracking-[0.28em] uppercase transition-opacity hover:opacity-100 opacity-70"
+          style={{ color: 'var(--muted-text)' }}
+        >
+          <span>SCROLL</span>
+          <span className="w-[1px] h-4 bg-current transition-transform duration-300 group-hover:translate-y-1" />
+        </a>
+      </div>
     </section>
   );
 };

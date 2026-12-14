@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { animationConfig } from '../config/animationConfig';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/useTheme';
 
 type CursorMode = 'default' | 'pointer' | 'magnetic' | 'view' | 'door' | 'text';
 
@@ -19,6 +19,7 @@ export const CustomCursor: React.FC = () => {
   const ringRef = useRef<HTMLDivElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
+  const rafIdRef = useRef<number | null>(null);
 
   useEffect(() => {
     // Check touch and reduced motion
@@ -97,7 +98,6 @@ export const CustomCursor: React.FC = () => {
     document.addEventListener('mouseleave', onMouseLeave);
 
     // High performance RAF loop with Lerp for outer ring
-    let rafId: number;
     const lerpSpeed = animationConfig.cursor.smoothing;
 
     const render = () => {
@@ -109,16 +109,18 @@ export const CustomCursor: React.FC = () => {
         ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0)`;
       }
 
-      rafId = requestAnimationFrame(render);
+      rafIdRef.current = requestAnimationFrame(render);
     };
 
-    rafId = requestAnimationFrame(render);
+    rafIdRef.current = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('mouseenter', onMouseEnter);
       document.removeEventListener('mouseleave', onMouseLeave);
-      cancelAnimationFrame(rafId);
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
       touchMedia.removeEventListener('change', checkPreferences);
       motionMedia.removeEventListener('change', checkPreferences);
     };

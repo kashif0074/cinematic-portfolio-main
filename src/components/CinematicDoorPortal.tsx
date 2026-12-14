@@ -223,7 +223,7 @@ export const CinematicDoorPortal: React.FC<CinematicDoorPortalProps> = ({
 
         {/* ================= 2. 3D PERSPECTIVE STAGE ================= */}
         <div
-          className="relative w-[190px] sm:w-[215px] md:w-[230px] lg:w-[250px] h-[390px] sm:h-[430px] md:h-[460px] lg:h-[485px] rounded-t-full overflow-hidden bg-[#07090E]"
+          className="relative w-[205px] sm:w-[220px] md:w-[235px] lg:w-[210px] xl:w-[245px] h-[380px] sm:h-[420px] md:h-[445px] lg:h-[420px] xl:h-[475px] rounded-t-full overflow-hidden bg-[#07090E]"
           style={{
             perspective: '1200px',
             transformStyle: 'preserve-3d',
@@ -261,80 +261,48 @@ export const CinematicDoorPortal: React.FC<CinematicDoorPortalProps> = ({
           {/* ================= 3. REVEALED PROJECT PREVIEW INTERIOR ================= */}
           <div
             ref={contentRef}
-            className={`absolute inset-0 w-full h-full rounded-t-full overflow-hidden flex flex-col justify-between p-3.5 sm:p-4 opacity-0 ${
+            className={`absolute inset-0 w-full h-full rounded-t-full overflow-hidden flex flex-col justify-between px-4 sm:px-5 pb-4 pt-14 opacity-0 ${
               isHovered || isSelected || isOpenMobile ? 'z-25 pointer-events-auto' : 'z-0 pointer-events-none'
             }`}
             style={{
-              background: 'linear-gradient(180deg, #0F141F 0%, #090C13 100%)',
+              backgroundColor: 'var(--card-background)',
+              color: 'var(--primary-text)',
             }}
           >
-            {/* Top Bar: Door ID & Category */}
-            <div className="pt-6 border-b border-white/10 pb-2 flex items-center justify-between">
-              <span
-                className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded-xs"
-                style={{
-                  backgroundColor: `${project.doorColor.base}33`,
-                  color: project.doorColor.accent,
-                  border: `1px solid ${project.doorColor.base}77`,
-                }}
-              >
-                PORTAL 0{project.number}
-              </span>
-
-              <span className="text-[8.5px] font-mono text-emerald-400 font-bold tracking-wider flex items-center space-x-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>ONLINE</span>
-              </span>
-            </div>
-
-            {/* Authentic Project Preview Card / Address Bar */}
-            <div className="my-auto py-1 text-left space-y-2.5">
-              {/* Mini Browser Mockup Header */}
-              <div className="rounded-md border border-white/10 bg-[#06080D] p-2 space-y-1.5 shadow-inner">
-                <div className="flex items-center justify-between border-b border-white/10 pb-1 text-[8px] font-mono text-neutral-400">
-                  <div className="flex items-center space-x-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500/80 inline-block" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500/80 inline-block" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80 inline-block" />
-                  </div>
-                  <span className="text-neutral-300 truncate max-w-[120px]">
-                    {project.mockup.appName}
-                  </span>
-                  <span className="text-sky-400 text-[7px] uppercase font-bold">Verified</span>
-                </div>
-
-                <div className="text-[8px] font-mono text-sky-300 truncate font-semibold">
-                  {project.mockup.screenTitle}
-                </div>
-
-                <div className="grid grid-cols-2 gap-1 text-[7.5px] font-mono text-neutral-400">
-                  {project.metrics.slice(0, 2).map((m, idx) => (
-                    <div key={idx} className="bg-white/5 px-1.5 py-0.5 rounded-xs truncate">
-                      <span className="text-white font-bold">{m.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Title & Description */}
+            {/* Clean Project Summary */}
+            <div className="my-auto py-2 text-left space-y-3">
               <div>
-                <span className="block text-[8px] font-mono tracking-wider uppercase font-semibold text-neutral-400 mb-0.5">
+                <span
+                  className="block text-[9px] font-mono tracking-wider uppercase font-semibold mb-1"
+                  style={{ color: 'var(--accent-text)' }}
+                >
                   {project.category}
                 </span>
-                <h4 className="text-xs sm:text-sm font-bold text-white leading-tight font-sans">
+                <h4
+                  className="text-sm sm:text-base font-bold leading-snug font-sans"
+                  style={{ color: 'var(--primary-text)' }}
+                >
                   {project.title}
                 </h4>
-                <p className="text-[9.5px] sm:text-[10px] text-neutral-300 line-clamp-3 mt-1 leading-relaxed font-sans">
+                <p
+                  className="text-[10.5px] sm:text-[11px] line-clamp-4 mt-2 leading-relaxed font-sans"
+                  style={{ color: 'var(--secondary-text)' }}
+                >
                   {project.summary}
                 </p>
               </div>
 
               {/* Tech Stack Pills */}
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-1 pt-1">
                 {project.techStack.slice(0, 4).map((tech) => (
                   <span
                     key={tech}
-                    className="px-1.5 py-0.5 text-[8px] font-mono rounded-xs bg-white/5 text-neutral-300 border border-white/10"
+                    className="px-2 py-0.5 text-[8.5px] font-mono rounded-xs"
+                    style={{
+                      backgroundColor: 'var(--card-subtle-background)',
+                      color: 'var(--secondary-text)',
+                      border: '1px solid var(--border-subtle)',
+                    }}
                   >
                     {tech}
                   </span>
@@ -343,14 +311,14 @@ export const CinematicDoorPortal: React.FC<CinematicDoorPortalProps> = ({
             </div>
 
             {/* View Project Action Button */}
-            <div className="pt-2 border-t border-white/10 flex items-center justify-between">
+            <div className="pt-2.5 flex items-center justify-between" style={{ borderTop: '1px solid var(--border-subtle)' }}>
               <button
                 onClick={handleActionClick}
-                className="w-full py-2 px-3 rounded-sm font-mono text-[9.5px] font-bold tracking-wider uppercase transition-all duration-200 flex items-center justify-center space-x-1.5 cursor-pointer shadow-md hover:scale-[1.02]"
+                className="w-full py-2 px-3 rounded-sm font-mono text-[9.5px] font-bold tracking-wider uppercase transition-all duration-200 flex items-center justify-center space-x-1.5 cursor-pointer shadow-sm hover:opacity-90"
                 style={{
-                  background: `linear-gradient(135deg, ${project.doorColor.base} 0%, ${project.doorColor.dark} 100%)`,
-                  color: '#FFFFFF',
-                  border: `1px solid ${project.doorColor.accent}88`,
+                  backgroundColor: 'var(--button-primary)',
+                  color: 'var(--button-text)',
+                  border: '1px solid var(--button-border)',
                 }}
               >
                 <span>VIEW PROJECT</span>
@@ -537,12 +505,12 @@ export const CinematicDoorPortal: React.FC<CinematicDoorPortalProps> = ({
       {/* Subtle Hover / Tap Hint Pill */}
       <div className="mt-2 text-center pointer-events-none">
         <span
-          className="text-[9px] font-mono tracking-widest uppercase transition-colors duration-200"
+          className="text-[9px] font-mono tracking-widest uppercase font-semibold transition-colors duration-200"
           style={{
             color:
               isHovered || isSelected || isOpenMobile
-                ? project.doorColor.accent
-                : 'rgba(255, 255, 255, 0.4)',
+                ? 'var(--accent-text)'
+                : 'var(--muted-text)',
           }}
         >
           {isSelected ? '● ACTIVE REALM' : isHovered || isOpenMobile ? 'OPENING...' : 'HOVER TO OPEN'}
